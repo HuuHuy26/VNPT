@@ -1,0 +1,16 @@
+{
+  "name": "vnpt-enterprise-erp",
+  "version": "3.0.0",
+  "private": true,
+  "description": "VNPT Enterprise ERP Monorepo Runner — Warehouse (WMS), Production (MES), Human Resources (HRM)",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix \"HT QL Kho/BE\" install && npm --prefix \"HT QL Kho/FE\" install",
+    "dev": "node scripts/dev.js",
+    "dev:be": "npm --prefix \"HT QL Kho/BE\" run dev",
+    "dev:fe": "npm --prefix \"HT QL Kho/FE\" run dev",
+    "build": "npm --prefix \"HT QL Kho/FE\" run build",
+    "seed": "npm --prefix \"HT QL Kho/BE\" run seed",
+    "start": "node scripts/dev.js"
+  }
+}
