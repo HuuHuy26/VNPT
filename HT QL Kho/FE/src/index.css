@@ -1,35 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-vnm-primary: #002795;
-  --color-vnm-secondary: #001F7D;
-  --color-vnm-dark: #00153D;
-  --color-vnm-blue: #002795;
-  --color-vnm-navy: #001F7D;
-  --color-vnm-navy-light: #0D3268;
-  --color-vnm-blue-light: #EBF2FF;
-  --color-vnm-surface: #FFFFFF;
-  --color-vnm-cream: #FFFDF7;
-  --color-vnm-bg: #F8FAFC;
-  --color-vnm-border: #E2E8F0;
-  --color-vnm-text: #0F172A;
-  --color-vnm-muted: #64748B;
-  --color-vnm-green: #16A34A;
-  --color-vnm-amber: #D97706;
-  --color-vnm-red: #DC2626;
-  --font-display: 'Space Grotesk', sans-serif;
+  --color-vnpt-primary: #0066CC;
+  --color-vnpt-secondary: #0052A5;
+  --color-vnpt-cyan: #00AEEF;
+  --color-vnpt-dark: #041E42;
+  --color-vnpt-navy: #072A5E;
+  --color-vnpt-light: #EBF5FF;
+  --color-vnpt-surface: #FFFFFF;
+  --color-vnpt-bg: #F3F7FC;
+  --color-vnpt-border: #DCE6F2;
+  --color-vnpt-text: #0F172A;
+  --color-vnpt-muted: #64748B;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
   margin: 0;
-  background: #F8FAFC;
+  background: #F3F7FC;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #0F172A;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Vinamilk smooth scroll & styles */
+/* VNPT Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -38,13 +33,28 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #B8CCE4;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: #0066CC;
 }
 
 .font-display {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.vnpt-mesh-bg {
+  background-color: #041E42;
+  background-image:
+    radial-gradient(at 15% 20%, rgba(0, 174, 239, 0.28) 0px, transparent 50%),
+    radial-gradient(at 85% 15%, rgba(0, 102, 204, 0.42) 0px, transparent 55%),
+    radial-gradient(at 50% 90%, rgba(14, 165, 233, 0.22) 0px, transparent 50%);
+}
+
+.vnpt-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }

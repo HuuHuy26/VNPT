@@ -61,10 +61,10 @@ export default function Products() {
         <div>
           <h1 className="text-xl font-bold text-[#0B2341] flex items-center space-x-2">
             <Package className="w-6 h-6 text-blue-600" />
-            <span>Danh Mục Sản Phẩm Thành Phẩm Vinamilk</span>
+            <span>Danh Mục Thiết Bị Viễn Thông Thành Phẩm VNPT</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Các dòng sản phẩm sữa đạt chuẩn chất lượng quốc tế được đồng bộ trực tiếp từ phân hệ Sản xuất
+            Các dòng thiết bị đầu cuối GPON, Mesh Wi-Fi 6, 5G CPE & SmartBox đồng bộ trực tiếp từ Nhà máy Sản xuất Hòa Lạc
           </p>
         </div>
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-md flex items-center space-x-1.5 shrink-0">

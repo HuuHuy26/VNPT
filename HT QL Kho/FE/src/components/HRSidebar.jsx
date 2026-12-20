@@ -1,63 +1,74 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Users, 
-  Building2, 
-  FileText, 
-  CalendarCheck, 
-  Calculator, 
-  BarChart3, 
+import {
+  LayoutDashboard,
+  Users,
+  Building2,
+  FileText,
+  CalendarCheck,
+  Calculator,
+  BarChart3,
   ShieldCheck,
-  Award
+  Award,
 } from 'lucide-react';
 
 export default function HRSidebar() {
   const navItems = [
     {
-      title: 'TỔNG QUAN',
+      title: 'TỔNG QUAN NHÂN LỰC',
       items: [
-        { name: 'Dashboard Nhân Sự', path: '/hr', icon: LayoutDashboard, exact: true },
-      ]
+        { name: 'Dashboard Nhân Sự VNPT', path: '/hr', icon: LayoutDashboard, exact: true },
+      ],
     },
     {
-      title: 'HỒ SƠ & TỔ CHỨC',
+      title: 'TỔ CHỨC & HỒ SƠ CBNV',
       items: [
-        { name: 'Hồ Sơ Nhân Viên', path: '/hr/employees', icon: Users },
-        { name: 'Phòng Ban & Chức Vụ', path: '/hr/departments', icon: Building2 },
+        { name: 'Hồ Sơ Cán Bộ Nhân Viên', path: '/hr/employees', icon: Users },
+        { name: 'Đơn Vị & Chức Vụ', path: '/hr/departments', icon: Building2 },
         { name: 'Hợp Đồng Lao Động', path: '/hr/contracts', icon: FileText },
-      ]
+      ],
     },
     {
-      title: 'CHẤM CÔNG & TIỀN LƯƠNG',
+      title: 'CHẤM CÔNG & ĐÃI NGỘ',
       items: [
-        { name: 'Quản Lý Chấm Công', path: '/hr/timesheets', icon: CalendarCheck },
-        { name: 'Bảng Tính Lương Tháng', path: '/hr/payroll', icon: Calculator },
-      ]
+        { name: 'Bảng Chấm Công & Ca Trực', path: '/hr/timesheets', icon: CalendarCheck },
+        { name: 'Tính Lương & Phụ Cấp', path: '/hr/payroll', icon: Calculator },
+      ],
     },
     {
-      title: 'BÁO CÁO THỐNG KÊ',
+      title: 'PHÂN TÍCH QUỸ LƯƠNG',
       items: [
         { name: 'Báo Cáo Cơ Cấu & Quỹ Lương', path: '/hr/reports', icon: BarChart3 },
-      ]
+      ],
     },
     {
-      title: 'HỆ THỐNG ĐĂNG NHẬP',
+      title: 'QUẢN TRỊ TRUY CẬP',
       items: [
         { name: 'Tài Khoản & Phân Quyền', path: '/hr/accounts', icon: ShieldCheck },
-      ]
-    }
+      ],
+    },
   ];
 
   return (
-    <aside className="w-64 bg-[#FAF8F5] border-r border-slate-200/70 min-h-[calc(100vh-61px)] flex flex-col justify-between p-3 shrink-0">
-      <div className="space-y-5">
+    <aside className="w-64 bg-white border-r border-[#DCE6F2] min-h-[calc(100vh-64px)] flex flex-col justify-between p-3.5 shrink-0">
+      <div className="space-y-4">
+        {/* Module Header Badge */}
+        <div className="p-3 bg-gradient-to-r from-[#041E42] via-[#0052A5] to-[#0077E6] text-white rounded-2xl shadow-sm flex items-center gap-2.5">
+          <div className="p-2 bg-white/15 rounded-xl backdrop-blur-xs">
+            <Users className="w-5 h-5 text-cyan-300" />
+          </div>
+          <div>
+            <div className="text-[10px] uppercase font-extrabold tracking-widest text-cyan-200">VNPT HRM</div>
+            <div className="text-xs font-bold text-white">Nhân Lực & Tiền Lương</div>
+          </div>
+        </div>
+
         {navItems.map((group, groupIdx) => (
           <div key={groupIdx} className="space-y-1">
-            <h3 className="px-3 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <h3 className="px-3 text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
               {group.title}
             </h3>
-            <div className="space-y-1 mt-1">
+            <div className="space-y-0.5 mt-1">
               {group.items.map((item, itemIdx) => {
                 const Icon = item.icon;
                 return (
@@ -66,10 +77,10 @@ export default function HRSidebar() {
                     to={item.path}
                     end={item.exact}
                     className={({ isActive }) =>
-                      `flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                      `flex items-center gap-2.5 px-3 py-2.2 rounded-xl text-xs font-semibold transition-all duration-200 ${
                         isActive
-                          ? 'bg-[#002795] text-white shadow-sm translate-x-1'
-                          : 'text-slate-600 hover:bg-blue-50/70 hover:text-[#002795]'
+                          ? 'bg-gradient-to-r from-[#0052A5] to-[#0077E6] text-white shadow-md shadow-[#0066CC]/20 translate-x-0.5'
+                          : 'text-slate-600 hover:bg-[#EBF5FF] hover:text-[#0052A5]'
                       }`
                     }
                   >
@@ -83,17 +94,16 @@ export default function HRSidebar() {
         ))}
       </div>
 
-      {/* HR Policy Card */}
-      <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/70 rounded-lg text-[#002795] text-xs shadow-sm space-y-1.5 mt-4">
-        <div className="font-bold flex items-center space-x-1.5 text-[#002795]">
-          <Award className="w-4 h-4 text-[#0052FF]" />
-          <span>Nhân Lực Vinamilk</span>
+      {/* VNPT HR Card */}
+      <div className="p-3.5 bg-gradient-to-br from-[#EBF5FF] to-cyan-50/70 border border-[#0066CC]/20 rounded-2xl text-[#041E42] text-xs shadow-2xs space-y-1 mt-4">
+        <div className="font-bold flex items-center gap-1.5 text-[#0052A5]">
+          <Award className="w-4 h-4 text-[#00AEEF]" />
+          <span>Nguồn Nhân Lực Số VNPT</span>
         </div>
         <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
-          Môi trường làm việc chuẩn quốc tế, chế độ đãi ngộ hàng đầu ngành sữa Việt Nam.
+          Đội ngũ kỹ sư công nghệ cao tiên phong kiến tạo hạ tầng số quốc gia.
         </p>
       </div>
     </aside>
   );
 }
-

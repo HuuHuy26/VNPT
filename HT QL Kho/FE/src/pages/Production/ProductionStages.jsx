@@ -152,7 +152,7 @@ export default function ProductionStages() {
         <div>
           <h1 className="text-xl font-extrabold text-[#001E50] flex items-center space-x-2.5">
             <GitMerge className="w-6 h-6 text-indigo-600" />
-            <span>Điều Phối 6 Công Đoạn Sản Xuất Sữa (Production Stages)</span>
+            <span>Điều Phối 6 Công Đoạn Sản Xuất Điện Tử SMT (VNPT MES)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Theo dõi tình trạng vận hành, phân công kỹ thuật viên, xử lý sự cố và chuyển giao bán thành phẩm (PR-FR18 → PR-FR23)

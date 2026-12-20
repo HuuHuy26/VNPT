@@ -48,8 +48,8 @@ export default function HRDashboard() {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-[#002795] border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-xs font-semibold text-slate-500">Đang đồng bộ dữ liệu quản trị nhân sự Vinamilk...</p>
+          <div className="w-10 h-10 border-4 border-[#0066CC] border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p className="text-xs font-semibold text-slate-500">Đang đồng bộ dữ liệu quản trị nhân lực VNPT...</p>
         </div>
       </div>
     );
@@ -67,17 +67,22 @@ export default function HRDashboard() {
   return (
     <div className="space-y-6 pb-12">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#001F7D] via-[#002795] to-[#0B5ED7] text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#041E42] via-[#0052A5] to-[#0077E6] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <img
+          src="/images/vnpt-hero.jpg"
+          alt="Nguồn nhân lực công nghệ cao VNPT"
+          className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none"
+        />
         <div className="relative z-10 space-y-3 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 bg-white/15 px-3 py-1 rounded-full text-xs font-mono font-medium backdrop-blur-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>VINAMILK HUMAN CAPITAL MANAGEMENT · HRM 4.0</span>
+          <div className="inline-flex items-center space-x-2 bg-[#00AEEF]/20 border border-cyan-300/35 px-3.5 py-1 rounded-full text-xs font-mono font-bold text-cyan-200 backdrop-blur-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#00AEEF]" />
+            <span>VNPT HUMAN CAPITAL MANAGEMENT · HRM 4.0</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-display tracking-wide">
-            Tổng Quan Quản Trị Nhân Lực & Tiền Lương
+            Tổng Quan Quản Trị Nhân Lực & Tiền Lương VNPT
           </h1>
-          <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
-            Hệ thống quản lý thông tin nhân sự tập trung, theo dõi cơ cấu tổ chức, hợp đồng lao động, chấm công tự động và hoạch toán chi phí tiền lương theo chuẩn VAS.
+          <p className="text-xs sm:text-sm text-cyan-100/90 leading-relaxed">
+            Hệ thống quản trị hồ sơ Cán bộ Nhân viên & Kỹ sư công nghệ số tập trung: theo dõi cơ cấu Trung tâm/Nhà máy, hợp đồng lao động, chấm công ca trực và tính lương tự động chuẩn mực.
           </p>
         </div>
         <div className="absolute right-0 bottom-0 translate-x-8 translate-y-8 opacity-10 pointer-events-none">

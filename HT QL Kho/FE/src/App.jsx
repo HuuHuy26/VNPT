@@ -4,11 +4,11 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import ERPHeader from './components/ERPHeader';
 import Sidebar from './components/Sidebar';
-import FinanceSidebar from './components/FinanceSidebar';
 import ProductionLayout from './components/ProductionLayout';
+import HRSidebar from './components/HRSidebar';
 import PortalHome from './pages/PortalHome';
 
-// Warehouse Pages
+// 1. Warehouse Subsystem Pages (Quản lý Kho Thông Minh)
 import Dashboard from './pages/Dashboard';
 import Materials from './pages/MasterData/Materials';
 import Products from './pages/MasterData/Products';
@@ -22,17 +22,7 @@ import InventoryLots from './pages/Inventory/Lots';
 import Alerts from './pages/Inventory/Alerts';
 import Reports from './pages/Reports';
 
-// Finance Layout & Pages
-import FinanceDashboard from './pages/Finance/Dashboard';
-import DanhMucThu from './pages/Finance/MasterData/DanhMucThu';
-import DanhMucChi from './pages/Finance/MasterData/DanhMucChi';
-import DoiTuongGiaoDich from './pages/Finance/MasterData/DoiTuongGiaoDich';
-import TaiKhoanQuy from './pages/Finance/MasterData/TaiKhoanQuy';
-import PhieuThu from './pages/Finance/PhieuThu';
-import PhieuChi from './pages/Finance/PhieuChi';
-import FinanceBaoCao from './pages/Finance/BaoCao';
-
-// Production Pages
+// 2. Production Subsystem Pages (Quản lý Sản xuất Thiết bị Viễn thông)
 import ProductionDashboard from './pages/Production/ProductionDashboard';
 import ProductionOrders from './pages/Production/ProductionOrders';
 import ProductionStages from './pages/Production/ProductionStages';
@@ -43,13 +33,7 @@ import ProductionReports from './pages/Production/ProductionReports';
 import ProductionProducts from './pages/Production/ProductionProducts';
 import WarehouseReplenishments from './pages/Production/WarehouseReplenishments';
 
-import SalesSidebar from './components/SalesSidebar';
-import HRSidebar from './components/HRSidebar';
-
-// Subsystem Preview Pages
-import HRModule from './pages/Subsystems/HRModule';
-
-// HR Subsystem Pages
+// 3. HR Subsystem Pages (Quản lý Nhân sự & Tiền lương)
 import HRDashboard from './modules/HR/pages/Dashboard';
 import HREmployees from './modules/HR/pages/Employees';
 import HRDepartments from './modules/HR/pages/Departments';
@@ -59,18 +43,7 @@ import HRPayroll from './modules/HR/pages/Payroll';
 import HRReports from './modules/HR/pages/Reports';
 import HRAccounts from './modules/HR/pages/Accounts';
 
-// Sales Subsystem Pages
-import SalesDashboard from './modules/Sales/pages/Dashboard';
-import SalesOrders from './modules/Sales/pages/Orders';
-import SalesDeliveries from './modules/Sales/pages/Deliveries';
-import SalesInvoices from './modules/Sales/pages/Invoices';
-import SalesReceivables from './modules/Sales/pages/Receivables';
-import SalesCustomers from './modules/Sales/pages/Customers';
-import SalesPricing from './modules/Sales/pages/Pricing';
-
-// Warehouse App Shell Wrapper Component
-// Protected Route Wrapper
-function ProtectedRoute({ children, module }) {
+function ProtectedRoute({ children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
   return children;
@@ -78,11 +51,11 @@ function ProtectedRoute({ children, module }) {
 
 function WarehousePage({ children }) {
   return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col">
+    <div className="min-h-screen bg-[#F3F7FC] flex flex-col">
       <ERPHeader module="warehouse" />
       <div className="flex flex-1">
         <Sidebar />
-        <main className="flex-1 p-6 overflow-y-auto max-w-7xl">
+        <main className="flex-1 p-6 overflow-y-auto max-w-7xl mx-auto w-full">
           {children}
         </main>
       </div>
@@ -90,44 +63,13 @@ function WarehousePage({ children }) {
   );
 }
 
-// Finance App Shell Wrapper Component
-function FinancePage({ children }) {
-  return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col">
-      <ERPHeader module="finance" showRoleSwitcher />
-      <div className="flex flex-1">
-        <FinanceSidebar />
-        <main className="flex-1 p-6 overflow-y-auto max-w-7xl">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
-}
-
-// Sales App Shell Wrapper Component
-function SalesPage({ children }) {
-  return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col">
-      <ERPHeader module="sales" showRoleSwitcher />
-      <div className="flex flex-1">
-        <SalesSidebar />
-        <main className="flex-1 p-6 overflow-y-auto max-w-7xl">
-          {children}
-        </main>
-      </div>
-    </div>
-  );
-}
-
-// HR App Shell Wrapper Component
 function HRPage({ children }) {
   return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col">
-      <ERPHeader module="hr" showRoleSwitcher />
+    <div className="min-h-screen bg-[#F3F7FC] flex flex-col">
+      <ERPHeader module="hr" />
       <div className="flex flex-1">
         <HRSidebar />
-        <main className="flex-1 p-6 overflow-y-auto max-w-7xl">
+        <main className="flex-1 p-6 overflow-y-auto max-w-7xl mx-auto w-full">
           {children}
         </main>
       </div>
@@ -141,85 +83,63 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
-          {/* Route 1: Portal Home */}
           <Route path="/" element={<ProtectedRoute><PortalHome /></ProtectedRoute>} />
 
-        {/* Route 2: Warehouse Dashboard */}
-        <Route path="/warehouse" element={<WarehousePage><Dashboard /></WarehousePage>} />
+          {/* Phân hệ 1: Quản lý Kho (WMS) */}
+          <Route path="/warehouse" element={<ProtectedRoute><WarehousePage><Dashboard /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/master-data/materials" element={<ProtectedRoute><WarehousePage><Materials /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/master-data/products" element={<ProtectedRoute><WarehousePage><Products /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/master-data/suppliers" element={<ProtectedRoute><WarehousePage><Suppliers /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/master-data/warehouses" element={<ProtectedRoute><WarehousePage><Warehouses /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/inbound/materials" element={<ProtectedRoute><WarehousePage><InboundRawMaterials /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/inbound/products" element={<ProtectedRoute><WarehousePage><InboundProducts /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/outbound/materials" element={<ProtectedRoute><WarehousePage><OutboundRawMaterials /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/outbound/products" element={<ProtectedRoute><WarehousePage><OutboundProducts /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/inventory/lots" element={<ProtectedRoute><WarehousePage><InventoryLots /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/inventory/alerts" element={<ProtectedRoute><WarehousePage><Alerts /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/inventory/replenishments" element={<ProtectedRoute><WarehousePage><Alerts defaultView="replenishments" /></WarehousePage></ProtectedRoute>} />
+          <Route path="/warehouse/reports/summary" element={<ProtectedRoute><WarehousePage><Reports /></WarehousePage></ProtectedRoute>} />
 
-        {/* Route 3: Warehouse Sub-pages WITH /warehouse prefix */}
-        <Route path="/warehouse/master-data/materials" element={<WarehousePage><Materials /></WarehousePage>} />
-        <Route path="/warehouse/master-data/products" element={<WarehousePage><Products /></WarehousePage>} />
-        <Route path="/warehouse/master-data/suppliers" element={<WarehousePage><Suppliers /></WarehousePage>} />
-        <Route path="/warehouse/master-data/warehouses" element={<WarehousePage><Warehouses /></WarehousePage>} />
-        <Route path="/warehouse/inbound/materials" element={<WarehousePage><InboundRawMaterials /></WarehousePage>} />
-        <Route path="/warehouse/inbound/products" element={<WarehousePage><InboundProducts /></WarehousePage>} />
-        <Route path="/warehouse/outbound/materials" element={<WarehousePage><OutboundRawMaterials /></WarehousePage>} />
-        <Route path="/warehouse/outbound/products" element={<WarehousePage><OutboundProducts /></WarehousePage>} />
-        <Route path="/warehouse/inventory/lots" element={<WarehousePage><InventoryLots /></WarehousePage>} />
-        <Route path="/warehouse/inventory/alerts" element={<WarehousePage><Alerts /></WarehousePage>} />
-        <Route path="/warehouse/inventory/replenishments" element={<WarehousePage><Alerts defaultView="replenishments" /></WarehousePage>} />
-        <Route path="/warehouse/reports/summary" element={<WarehousePage><Reports /></WarehousePage>} />
+          {/* Alias ngắn gọn cho các đường dẫn Kho */}
+          <Route path="/master-data/materials" element={<Navigate to="/warehouse/master-data/materials" replace />} />
+          <Route path="/master-data/products" element={<Navigate to="/warehouse/master-data/products" replace />} />
+          <Route path="/master-data/suppliers" element={<Navigate to="/warehouse/master-data/suppliers" replace />} />
+          <Route path="/master-data/warehouses" element={<Navigate to="/warehouse/master-data/warehouses" replace />} />
+          <Route path="/inbound/materials" element={<Navigate to="/warehouse/inbound/materials" replace />} />
+          <Route path="/inbound/products" element={<Navigate to="/warehouse/inbound/products" replace />} />
+          <Route path="/outbound/materials" element={<Navigate to="/warehouse/outbound/materials" replace />} />
+          <Route path="/outbound/products" element={<Navigate to="/warehouse/outbound/products" replace />} />
+          <Route path="/inventory/lots" element={<Navigate to="/warehouse/inventory/lots" replace />} />
+          <Route path="/inventory/alerts" element={<Navigate to="/warehouse/inventory/alerts" replace />} />
+          <Route path="/inventory/replenishments" element={<Navigate to="/warehouse/inventory/replenishments" replace />} />
+          <Route path="/reports/summary" element={<Navigate to="/warehouse/reports/summary" replace />} />
 
-        {/* Route 4: Warehouse Sub-pages WITHOUT /warehouse prefix */}
-        <Route path="/master-data/materials" element={<WarehousePage><Materials /></WarehousePage>} />
-        <Route path="/master-data/products" element={<WarehousePage><Products /></WarehousePage>} />
-        <Route path="/master-data/suppliers" element={<WarehousePage><Suppliers /></WarehousePage>} />
-        <Route path="/master-data/warehouses" element={<WarehousePage><Warehouses /></WarehousePage>} />
-        <Route path="/inbound/materials" element={<WarehousePage><InboundRawMaterials /></WarehousePage>} />
-        <Route path="/inbound/products" element={<WarehousePage><InboundProducts /></WarehousePage>} />
-        <Route path="/outbound/materials" element={<WarehousePage><OutboundRawMaterials /></WarehousePage>} />
-        <Route path="/outbound/products" element={<WarehousePage><OutboundProducts /></WarehousePage>} />
-        <Route path="/inventory/lots" element={<WarehousePage><InventoryLots /></WarehousePage>} />
-        <Route path="/inventory/alerts" element={<WarehousePage><Alerts /></WarehousePage>} />
-        <Route path="/inventory/replenishments" element={<WarehousePage><Alerts defaultView="replenishments" /></WarehousePage>} />
-        <Route path="/reports/summary" element={<WarehousePage><Reports /></WarehousePage>} />
+          {/* Phân hệ 2: Quản lý Sản xuất Thiết bị Viễn thông (MES) */}
+          <Route path="/production" element={<ProtectedRoute><ProductionLayout><ProductionDashboard /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/products" element={<ProtectedRoute><ProductionLayout><ProductionProducts /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/warehouse-replenishments" element={<ProtectedRoute><ProductionLayout><WarehouseReplenishments /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/orders" element={<ProtectedRoute><ProductionLayout><ProductionOrders /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/stages" element={<ProtectedRoute><ProductionLayout><ProductionStages /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/material-requests" element={<ProtectedRoute><ProductionLayout><MaterialRequests /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/semi-finished" element={<ProtectedRoute><ProductionLayout><SemiFinishedGoods /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/quality-control" element={<ProtectedRoute><ProductionLayout><QualityControl defaultTab="qc" /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/handovers" element={<ProtectedRoute><ProductionLayout><QualityControl defaultTab="handover" /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/compensations" element={<ProtectedRoute><ProductionLayout><QualityControl defaultTab="compensation" /></ProductionLayout></ProtectedRoute>} />
+          <Route path="/production/reports" element={<ProtectedRoute><ProductionLayout><ProductionReports /></ProductionLayout></ProtectedRoute>} />
 
-        {/* Route 5: Finance Subsystem (Phân Hệ Quản Lý Thu Chi) */}
-        <Route path="/finance" element={<FinancePage><FinanceDashboard /></FinancePage>} />
-        <Route path="/finance/master-data/revenue-categories" element={<FinancePage><DanhMucThu /></FinancePage>} />
-        <Route path="/finance/master-data/expense-categories" element={<FinancePage><DanhMucChi /></FinancePage>} />
-        <Route path="/finance/master-data/counterparties" element={<FinancePage><DoiTuongGiaoDich /></FinancePage>} />
-        <Route path="/finance/master-data/accounts" element={<FinancePage><TaiKhoanQuy /></FinancePage>} />
-        <Route path="/finance/receipts" element={<FinancePage><PhieuThu /></FinancePage>} />
-        <Route path="/finance/payments" element={<FinancePage><PhieuChi /></FinancePage>} />
-        <Route path="/finance/reports" element={<FinancePage><FinanceBaoCao /></FinancePage>} />
+          {/* Phân hệ 3: Quản lý Nhân sự & Tiền lương (HRM) */}
+          <Route path="/hr" element={<ProtectedRoute><HRPage><HRDashboard /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/employees" element={<ProtectedRoute><HRPage><HREmployees /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/departments" element={<ProtectedRoute><HRPage><HRDepartments /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/contracts" element={<ProtectedRoute><HRPage><HRContracts /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/timesheets" element={<ProtectedRoute><HRPage><HRTimesheets /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/payroll" element={<ProtectedRoute><HRPage><HRPayroll /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/reports" element={<ProtectedRoute><HRPage><HRReports /></HRPage></ProtectedRoute>} />
+          <Route path="/hr/accounts" element={<ProtectedRoute><HRPage><HRAccounts /></HRPage></ProtectedRoute>} />
 
-        {/* Route 6: Production Subsystem (Phân Hệ Quản Lý Sản Xuất) */}
-        <Route path="/production" element={<ProductionLayout><ProductionDashboard /></ProductionLayout>} />
-        <Route path="/production/products" element={<ProductionLayout><ProductionProducts /></ProductionLayout>} />
-        <Route path="/production/warehouse-replenishments" element={<ProductionLayout><WarehouseReplenishments /></ProductionLayout>} />
-        <Route path="/production/orders" element={<ProductionLayout><ProductionOrders /></ProductionLayout>} />
-        <Route path="/production/stages" element={<ProductionLayout><ProductionStages /></ProductionLayout>} />
-        <Route path="/production/material-requests" element={<ProductionLayout><MaterialRequests /></ProductionLayout>} />
-        <Route path="/production/semi-finished" element={<ProductionLayout><SemiFinishedGoods /></ProductionLayout>} />
-        <Route path="/production/quality-control" element={<ProductionLayout><QualityControl defaultTab="qc" /></ProductionLayout>} />
-        <Route path="/production/handovers" element={<ProductionLayout><QualityControl defaultTab="handover" /></ProductionLayout>} />
-        <Route path="/production/compensations" element={<ProductionLayout><QualityControl defaultTab="compensation" /></ProductionLayout>} />
-        <Route path="/production/reports" element={<ProductionLayout><ProductionReports /></ProductionLayout>} />
-
-        {/* Route 7: Sales Subsystem (Phân Hệ Quản Lý Bán Hàng) */}
-        <Route path="/sales" element={<SalesPage><SalesDashboard /></SalesPage>} />
-        <Route path="/sales/orders" element={<SalesPage><SalesOrders /></SalesPage>} />
-        <Route path="/sales/deliveries" element={<SalesPage><SalesDeliveries /></SalesPage>} />
-        <Route path="/sales/invoices" element={<SalesPage><SalesInvoices /></SalesPage>} />
-        <Route path="/sales/receivables" element={<SalesPage><SalesReceivables /></SalesPage>} />
-        <Route path="/sales/customers" element={<SalesPage><SalesCustomers /></SalesPage>} />
-        <Route path="/sales/pricing" element={<SalesPage><SalesPricing /></SalesPage>} />
-
-        {/* Route 8: HR Subsystem (Phân Hệ Quản Lý Nhân Sự & Tiền Lương) */}
-        <Route path="/hr" element={<HRPage><HRDashboard /></HRPage>} />
-        <Route path="/hr/employees" element={<HRPage><HREmployees /></HRPage>} />
-        <Route path="/hr/departments" element={<HRPage><HRDepartments /></HRPage>} />
-        <Route path="/hr/contracts" element={<HRPage><HRContracts /></HRPage>} />
-        <Route path="/hr/timesheets" element={<HRPage><HRTimesheets /></HRPage>} />
-        <Route path="/hr/payroll" element={<HRPage><HRPayroll /></HRPage>} />
-        <Route path="/hr/reports" element={<HRPage><HRReports /></HRPage>} />
-        <Route path="/hr/accounts" element={<HRPage><HRAccounts /></HRPage>} />
-
-        {/* Fallback for any unknown route -> Portal Home */}
-        <Route path="*" element={<PortalHome />} />
-      </Routes>
+          {/* Fallback về Cổng Portal VNPT */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </AuthProvider>
     </BrowserRouter>
   );

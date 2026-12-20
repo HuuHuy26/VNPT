@@ -36,7 +36,7 @@ export default function QualityControl({ defaultTab = 'qc' }) {
     tongSoLuongKhongDat: 100,
     ngayNghiemThu: new Date().toISOString().split('T')[0],
     ghiChu: '',
-    lyDoKhongDat: 'Lỗi rò rỉ mép dán vỏ hộp màng nhôm tiệt trùng',
+    lyDoKhongDat: 'Suy hao công suất quang BOSA > 0.5dB cần cân chỉnh lại',
   });
 
   const handleOpenQCModal = () => {
@@ -50,7 +50,7 @@ export default function QualityControl({ defaultTab = 'qc' }) {
       tongSoLuongKhongDat: 100,
       ngayNghiemThu: new Date().toISOString().split('T')[0],
       ghiChu: '',
-      lyDoKhongDat: 'Lỗi rò rỉ mép dán vỏ hộp màng nhôm tiệt trùng',
+      lyDoKhongDat: 'Suy hao công suất quang BOSA > 0.5dB cần cân chỉnh lại',
     });
     setShowQCModal(true);
   };

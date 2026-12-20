@@ -47,7 +47,7 @@ export default function HRReports() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 border-4 border-[#002795] border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-xs font-semibold text-slate-500">Đang tổng hợp báo cáo thống kê nhân sự Vinamilk...</p>
+          <p className="text-xs font-semibold text-slate-500">Đang tổng hợp báo cáo thống kê nhân lực VNPT...</p>
         </div>
       </div>
     );

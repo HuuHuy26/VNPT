@@ -462,7 +462,7 @@ export default function Warehouses() {
                 <input
                   type="text"
                   required
-                  placeholder="VD: Kho Tổng Mega Plant Vinamilk Bình Dương"
+                  placeholder="VD: Kho Tổng Thiết Bị Viễn Thông KCN Hòa Lạc"
                   value={formData.tenKho}
                   onChange={(e) => setFormData({ ...formData, tenKho: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 outline-none focus:ring-2 focus:ring-blue-500"

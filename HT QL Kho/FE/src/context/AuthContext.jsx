@@ -5,9 +5,15 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('user');
-    if (saved) return JSON.parse(saved);
-    return null; // Not logged in
+    const saved = localStorage.getItem('vnpt_erp_user');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return null;
+      }
+    }
+    return null;
   });
 
   const navigate = useNavigate();
@@ -15,9 +21,9 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (user) {
-      localStorage.setItem('user', JSON.stringify(user));
+      localStorage.setItem('vnpt_erp_user', JSON.stringify(user));
     } else {
-      localStorage.removeItem('user');
+      localStorage.removeItem('vnpt_erp_user');
       if (location.pathname !== '/login') {
         navigate('/login', { replace: true });
       }
@@ -35,47 +41,36 @@ export const AuthProvider = ({ children }) => {
 
   const hasPermission = (module, action) => {
     if (!user) return false;
-    if (user.vaiTro === 'Admin' || user.vaiTro === 'Quản trị viên') return true;
+    if (['Admin', 'Quản trị viên', 'Tổng Giám Đốc'].includes(user.vaiTro)) return true;
 
-    // Kho permissions
+    // 1. Phân hệ Quản lý Kho (Warehouse)
     if (module === 'warehouse') {
-      if (['Quản lý kho', 'Quản lý', 'Trưởng Phòng Kho Vận', 'Admin', 'Quản trị viên'].includes(user.vaiTro)) return true;
-      if (['Nhân viên kho', 'Nhân viên', 'Thủ kho', 'Thủ Kho Trưởng / Kiểm Soát FEFO'].includes(user.vaiTro)) {
-        if (action === 'approve' || action === 'reject') return false; // Chỉ Quản lý mới duyệt
+      if (['Quản lý kho', 'Quản lý', 'Trưởng Trung Tâm Kho Vận'].includes(user.vaiTro)) return true;
+      if (['Nhân viên kho', 'Nhân viên', 'Kỹ sư kho'].includes(user.vaiTro)) {
+        if (action === 'approve' || action === 'reject') return false;
         return true;
       }
       return true;
     }
-    
-    // Production permissions
+
+    // 2. Phân hệ Quản lý Sản xuất (Production)
     if (module === 'production') {
-      if (user.vaiTro === 'Quản lý sản xuất') return true;
-      if (user.vaiTro === 'Nhân viên sản xuất') {
+      if (['Quản lý sản xuất', 'Giám Đốc Nhà Máy'].includes(user.vaiTro)) return true;
+      if (['Nhân viên sản xuất', 'Trưởng ca SMT'].includes(user.vaiTro)) {
         if (action === 'approve') return false;
         return true;
       }
+      return true;
     }
 
-    // Finance permissions
-    if (module === 'finance') {
-      if (user.vaiTro === 'Kế toán trưởng') return true;
-      if (user.vaiTro === 'Kế toán thanh toán' || user.vaiTro === 'Thủ quỹ') {
-        if (action === 'approve') return false;
-        return true;
-      }
-    }
-
-    // Sales permissions
-    if (module === 'sales') {
-      if (user.vaiTro === 'Quản lý bán hàng' || user.vaiTro === 'Nhân viên bán hàng') return true;
-    }
-
-    // HR permissions
+    // 3. Phân hệ Quản lý Nhân sự (HR)
     if (module === 'hr') {
-      if (user.vaiTro === 'Quản lý nhân sự' || user.vaiTro === 'Chuyên viên nhân sự') return true;
+      if (['Quản lý nhân sự', 'QuanLyNhanSu', 'Chuyên viên nhân sự', 'ChuyenVienNhanSu'].includes(user.vaiTro)) {
+        return true;
+      }
     }
 
-    return false; // Default deny
+    return false;
   };
 
   return (

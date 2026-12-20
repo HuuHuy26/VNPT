@@ -30,7 +30,7 @@ export default function Reports() {
         <div>
           <h1 className="text-xl font-bold text-[#0B2341] flex items-center space-x-2">
             <FileText className="w-6 h-6 text-blue-600" />
-            <span>Báo Cáo Tổng Hợp Nhập - Xuất - Tồn Vinamilk</span>
+            <span>Báo Cáo Tổng Hợp Nhập - Xuất - Tồn Thiết Bị & Linh Kiện VNPT</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Thống kê biến động nhập xuất tồn theo từng lô hàng trong kỳ báo cáo

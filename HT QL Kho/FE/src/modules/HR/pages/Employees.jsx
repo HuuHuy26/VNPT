@@ -130,7 +130,7 @@ export default function HREmployees() {
       return;
     }
     if (formData.email && !isValidEmail(formData.email)) {
-      notify('error', 'Email nhân viên không đúng định dạng (VD: example@vinamilk.com.vn).');
+      notify('error', 'Email nhân viên không đúng định dạng (VD: example@vnpt.vn).');
       return;
     }
     setIsSubmitting(true);
@@ -176,7 +176,7 @@ export default function HREmployees() {
       return;
     }
     if (formData.email && !isValidEmail(formData.email)) {
-      notify('error', 'Email nhân viên không đúng định dạng (VD: example@vinamilk.com.vn).');
+      notify('error', 'Email nhân viên không đúng định dạng (VD: example@vnpt.vn).');
       return;
     }
     setIsSubmitting(true);
@@ -247,7 +247,7 @@ export default function HREmployees() {
             Quản Lý Hồ Sơ Nhân Viên (HR-FR01 — HR-FR04)
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Hồ sơ nhân sự cốt lõi dùng chung cho 5 phân hệ ERP Vinamilk · Tự động sinh tài khoản mặc định (HR-BR09)
+            Hồ sơ nhân lực cốt lõi dùng chung cho 3 phân hệ ERP VNPT (Kho · Sản xuất · Nhân sự) · Tự động sinh tài khoản SSO (HR-BR09)
           </p>
         </div>
         <button
@@ -465,7 +465,7 @@ export default function HREmployees() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="ten.nv@vinamilk.com.vn"
+                    placeholder="ten.nv@vnpt.vn"
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002795]"
                   />
                 </div>

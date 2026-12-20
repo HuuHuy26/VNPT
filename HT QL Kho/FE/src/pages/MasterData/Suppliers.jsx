@@ -106,7 +106,7 @@ export default function Suppliers() {
       return;
     }
     if (formData.email && !isValidEmail(formData.email)) {
-      alert('Email liên hệ không đúng định dạng! Ví dụ hợp lệ: contact@vinamilk.com.vn');
+      alert('Email liên hệ không đúng định dạng! Ví dụ hợp lệ: partner@vnpt.vn');
       return;
     }
     try {
@@ -131,10 +131,10 @@ export default function Suppliers() {
         <div>
           <h1 className="text-xl font-bold text-[#0B2341] flex items-center space-x-2">
             <Building2 className="w-6 h-6 text-blue-600" />
-            <span>Danh Mục Nhà Cung Cấp & Trang Trại Sữa Vinamilk</span>
+            <span>Danh Mục Đối Tác Cung Ứng Linh Kiện VNPT</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Quản lý các trang trại bò sữa sinh thái & nhà cung cấp nguyên vật liệu đối tác của Vinamilk
+            Quản lý hệ thống đối tác cung ứng chip bán dẫn, quang điện tử, bo mạch PCB và vật tư cho tổ hợp sản xuất VNPT
           </p>
         </div>
         <button
@@ -263,7 +263,7 @@ export default function Suppliers() {
                 <input
                   type="text"
                   required
-                  placeholder="VD: Nông Trại Bò Sữa Vinamilk Lâm Đồng"
+                  placeholder="VD: Sumitomo Electric Optoelectronics Vietnam"
                   value={formData.tenNCC}
                   onChange={(e) => setFormData({ ...formData, tenNCC: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"

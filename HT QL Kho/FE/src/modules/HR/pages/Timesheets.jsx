@@ -498,7 +498,7 @@ export default function HRTimesheets() {
                 <textarea
                   rows="3"
                   required
-                  placeholder="Ví dụ: Bổ sung công tác tại Trang trại Green Farm Tây Ninh ngày 15/09 theo giấy điều động..."
+                  placeholder="Ví dụ: Bổ sung ca trực đêm vận hành dây chuyền SMT Hòa Lạc ngày 15/12 theo lệnh điều động..."
                   value={formData.lyDoGiaiTrinh}
                   onChange={(e) => setFormData({ ...formData, lyDoGiaiTrinh: e.target.value })}
                   className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-emerald-600"

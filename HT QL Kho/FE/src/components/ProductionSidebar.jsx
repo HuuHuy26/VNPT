@@ -1,77 +1,77 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  ClipboardList, 
-  GitMerge, 
-  Boxes, 
-  FlaskConical, 
-  ShieldCheck, 
-  RotateCcw, 
-  BarChart3, 
+import {
+  LayoutDashboard,
+  ClipboardList,
+  GitMerge,
+  Boxes,
+  Cpu,
+  ShieldCheck,
+  RotateCcw,
+  BarChart3,
   Factory,
   Sparkles,
   Package,
   Truck,
-  PackageCheck
+  PackageCheck,
 } from 'lucide-react';
 
 export default function ProductionSidebar() {
   const navItems = [
     {
-      title: 'TỔNG QUAN',
+      title: 'TỔNG QUAN NHÀ MÁY',
       items: [
-        { name: 'Dashboard Sản Xuất', path: '/production', icon: LayoutDashboard },
-        { name: 'Quản Lý Sản Phẩm (PR-FR01)', path: '/production/products', icon: Package, highlight: true },
-      ]
+        { name: 'Dashboard Nhà Máy SMT', path: '/production', icon: LayoutDashboard },
+        { name: 'Danh Mục Thiết Bị VNPT', path: '/production/products', icon: Package, highlight: true },
+      ],
     },
     {
       title: 'KẾ HOẠCH & ĐIỀU ĐỘ',
       items: [
         { name: 'Đề Nghị Bổ Sung Từ Kho', path: '/production/warehouse-replenishments', icon: PackageCheck, highlight: true },
         { name: 'Lệnh Sản Xuất (LSX)', path: '/production/orders', icon: ClipboardList },
-      ]
+      ],
     },
     {
-      title: 'QUY TRÌNH DÂY CHUYỀN',
+      title: 'DÂY CHUYỀN ĐIỆN TỬ SMT',
       items: [
-        { name: '6 Công Đoạn Sản Xuất', path: '/production/stages', icon: GitMerge },
-        { name: 'Bán Thành Phẩm & Tiến Độ', path: '/production/semi-finished', icon: FlaskConical },
-      ]
+        { name: '6 Công Đoạn SMT & AOI', path: '/production/stages', icon: GitMerge },
+        { name: 'Bo Mạch PCBA & Tiến Độ', path: '/production/semi-finished', icon: Cpu },
+      ],
     },
     {
-      title: 'VẬT TƯ & NGUYÊN LIỆU',
+      title: 'LINH KIỆN & BÁN DẪN',
       items: [
-        { name: 'Phiếu Yêu Cầu NVL', path: '/production/material-requests', icon: Boxes },
-      ]
+        { name: 'Phiếu Yêu Cầu Linh Kiện', path: '/production/material-requests', icon: Boxes },
+      ],
     },
     {
-      title: 'CHẤT LƯỢNG & NGHIỆM THU',
+      title: 'KIỂM ĐỊNH QA/QC & BÀN GIAO',
       items: [
-        { name: 'Kiểm Tra QC Nghiệm Thu', path: '/production/quality-control', icon: ShieldCheck },
-        { name: 'Yêu Cầu Xuất Kho SP', path: '/production/handovers', icon: Truck },
-        { name: 'Lệnh Sản Xuất Bù (Phế phẩm)', path: '/production/compensations', icon: RotateCcw },
-      ]
+        { name: 'Đo Kiểm Quang/RF & QC', path: '/production/quality-control', icon: ShieldCheck },
+        { name: 'Bàn Giao Thiết Bị Về Kho', path: '/production/handovers', icon: Truck },
+        { name: 'Lệnh Rework / Sản Xuất Bù', path: '/production/compensations', icon: RotateCcw },
+      ],
     },
     {
-      title: 'HIỆU SUẤT & BÁO CÁO',
+      title: 'HIỆU SUẤT OEE & BÁO CÁO',
       items: [
         { name: 'Báo Cáo Sản Lượng & OEE', path: '/production/reports', icon: BarChart3 },
-      ]
-    }
+      ],
+    },
   ];
 
   return (
-    <aside className="w-64 bg-[#FAF8F5] border-r border-slate-200/70 min-h-[calc(100vh-61px)] flex flex-col justify-between p-3 soft-shadow shrink-0">
+    <aside className="w-64 bg-white border-r border-[#DCE6F2] min-h-[calc(100vh-64px)] flex flex-col justify-between p-3.5 shrink-0">
       <div className="space-y-4">
         {/* Module Header Badge */}
-        <div className="p-3 bg-gradient-to-r from-indigo-900 to-[#00249C] text-white rounded-2xl shadow-sm flex items-center space-x-2.5">
-          <div className="p-2 bg-white/10 rounded-xl">
-            <Factory className="w-5 h-5 text-amber-300" />
+        <div className="p-3 bg-gradient-to-r from-[#041E42] via-[#0052A5] to-[#00AEEF] text-white rounded-2xl shadow-sm flex items-center gap-2.5">
+          <div className="p-2 bg-white/15 rounded-xl backdrop-blur-xs">
+            <Factory className="w-5 h-5 text-cyan-200" />
           </div>
           <div>
-            <div className="text-[10px] uppercase font-black tracking-wider text-indigo-200">PHÂN HỆ ERP</div>
-            <div className="text-xs font-bold text-white">Quản Lý Sản Xuất</div>
+            <div className="text-[10px] uppercase font-extrabold tracking-widest text-cyan-100">VNPT MES</div>
+            <div className="text-xs font-bold text-white">Nhà Máy CNC Hòa Lạc</div>
           </div>
         </div>
 
@@ -89,18 +89,18 @@ export default function ProductionSidebar() {
                     to={item.path}
                     end={item.path === '/production'}
                     className={({ isActive }) =>
-                      `flex items-center space-x-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${
+                      `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#00249C] to-indigo-800 text-white shadow-md shadow-blue-900/20 translate-x-1'
-                          : 'text-slate-600 hover:bg-indigo-50/80 hover:text-[#00249C]'
+                          ? 'bg-gradient-to-r from-[#0052A5] to-[#0077E6] text-white shadow-md shadow-[#0066CC]/20 translate-x-0.5'
+                          : 'text-slate-600 hover:bg-[#EBF5FF] hover:text-[#0052A5]'
                       }`
                     }
                   >
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="truncate">{item.name}</span>
                     {item.highlight && (
-                      <span className="ml-auto text-[9px] bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded-full uppercase shadow-xs">
-                        LÕI
+                      <span className="ml-auto text-[9px] bg-[#00AEEF] text-white font-extrabold px-1.5 py-0.5 rounded-full uppercase shadow-2xs">
+                        SMT
                       </span>
                     )}
                   </NavLink>
@@ -111,14 +111,14 @@ export default function ProductionSidebar() {
         ))}
       </div>
 
-      {/* ISO/HACCP Dairy Quality Card */}
-      <div className="p-3.5 bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200/60 rounded-2xl text-indigo-900 text-xs shadow-xs space-y-1 mt-4">
-        <div className="font-bold flex items-center space-x-1.5 text-indigo-950">
-          <Sparkles className="w-4 h-4 text-amber-500 fill-amber-400" />
-          <span>Dây Chuyền Chuẩn UHT</span>
+      {/* VNPT Technology Cleanroom Standard Card */}
+      <div className="p-3.5 bg-gradient-to-br from-[#EBF5FF] to-sky-50 border border-[#0066CC]/20 rounded-2xl text-[#041E42] text-xs shadow-2xs space-y-1 mt-4">
+        <div className="font-bold flex items-center gap-1.5 text-[#0052A5]">
+          <Sparkles className="w-4 h-4 text-[#00AEEF]" />
+          <span>Chuẩn Phòng Sạch SMT</span>
         </div>
-        <p className="text-[11px] text-indigo-800/80 leading-relaxed font-medium">
-          Tiệt trùng vô trùng 140°C trong 4 giây, giữ trọn vẹn dinh dưỡng tự nhiên.
+        <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
+          Dây chuyền gắn chip tự động, kiểm tra quang học AOI & chứng nhận QCVN/BTTTT.
         </p>
       </div>
     </aside>

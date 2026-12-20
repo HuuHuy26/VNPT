@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
-title ERP VINAMILK - Docker Compose
+title ERP VNPT - Docker Compose
 echo ================================================================
-echo           KHOI DONG ERP VINAMILK QUA DOCKER COMPOSE
+echo            KHOI DONG ERP VNPT QUA DOCKER COMPOSE
 echo ================================================================
 echo.
 echo Luu y: Hay dam bao Docker Desktop da duoc mo truoc khi chay!

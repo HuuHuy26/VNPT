@@ -169,7 +169,7 @@ export default function OutboundRawMaterials() {
             <span>Xuất Kho Nguyên Vật Liệu Cấp Phát Cho Sản Xuất</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Xuất cấp sữa thô, đường, phụ gia, bao bì cho các xưởng chế biến Vinamilk (CF-FR35 - CF-FR43)
+            Xuất cấp khay chip ESD, BOSA quang, bo mạch PCB và vỏ thiết bị cho dây chuyền SMT Nhà máy Hòa Lạc (CF-FR35 - CF-FR43)
           </p>
         </div>
         <button
@@ -376,7 +376,7 @@ export default function OutboundRawMaterials() {
                   required
                   value={formData.maXuong}
                   onChange={(e) => setFormData({ ...formData, maXuong: e.target.value })}
-                  placeholder="VD: XSX01 - Phân Xưởng Tiệt Trùng UHT"
+                  placeholder="VD: SMT-LINE01 - Dây Chuyền Gắn Chip Bề Mặt Số 1"
                   className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 font-semibold"
                 />
               </div>
@@ -441,7 +441,7 @@ export default function OutboundRawMaterials() {
           <div className="bg-white rounded-lg shadow-sm max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto print:m-0 print:p-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
-                <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">VINAMILK ERP - PHÂN HỆ QUẢN LÝ KHO</span>
+                <span className="text-[10px] font-bold text-[#0066CC] uppercase tracking-widest">VNPT ENTERPRISE ERP - PHÂN HỆ QUẢN LÝ KHO</span>
                 <h2 className="text-lg font-bold text-[#0B2341]">PHIẾU XUẤT KHO NGUYÊN VẬT LIỆU</h2>
               </div>
               <div className="text-right font-mono text-xs">

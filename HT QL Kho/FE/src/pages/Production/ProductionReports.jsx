@@ -64,7 +64,7 @@ export default function ProductionReports() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `Bao_Cao_San_Luong_Vinamilk_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `Bao_Cao_San_Luong_VNPT_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -107,7 +107,7 @@ export default function ProductionReports() {
         <div className="bg-gradient-to-br from-blue-700 to-indigo-900 text-white p-5 rounded-3xl shadow-md space-y-2">
           <span className="text-[10px] font-black uppercase text-blue-200 tracking-wider">CHỈ SỐ HIỆU SUẤT TỔNG THỂ (OEE)</span>
           <div className="text-3xl font-black text-amber-300">88.0%</div>
-          <p className="text-[11px] text-blue-100 font-medium">Đạt tiêu chuẩn nhà máy sữa hiện đại toàn cầu</p>
+          <p className="text-[11px] text-cyan-100 font-medium">Đạt tiêu chuẩn Nhà máy điện tử SMT hiện đại quốc tế</p>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-2">
@@ -134,8 +134,8 @@ export default function ProductionReports() {
         {/* Product Volume Bar Chart (7 cols) */}
         <div className="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
           <div>
-            <h3 className="text-sm font-extrabold text-[#001E50]">Sản Lượng Phân Bổ Theo Sản Phẩm (Vinamilk Product Mix)</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Tổng số lượng hộp/hũ theo kế hoạch phân bổ các dòng sữa</p>
+            <h3 className="text-sm font-extrabold text-[#0052A5]">Sản Lượng Phân Bổ Theo Thiết Bị (VNPT Device Mix)</h3>
+            <p className="text-xs text-slate-500 mt-0.5">Tổng số lượng thiết bị theo kế hoạch phân bổ các dòng ONT / Wi-Fi 6 / SmartBox</p>
           </div>
 
           <div className="h-64 w-full">

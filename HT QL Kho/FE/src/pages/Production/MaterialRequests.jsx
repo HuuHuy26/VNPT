@@ -225,7 +225,7 @@ export default function MaterialRequests() {
                 <span>Số Lượng Nguyên Vật Liệu Tồn Kho Khả Dụng (Live Warehouse Sync)</span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Dữ liệu đồng bộ trực tiếp từ phân hệ Quản lý Kho Vinamilk, đảm bảo đủ nguyên liệu trước khi kích hoạt mẻ sản xuất
+                Dữ liệu đồng bộ trực tiếp từ Kho Linh Kiện Cleanroom VNPT, đảm bảo đủ chip bán dẫn & PCB trước khi chạy dây chuyền SMT
               </p>
             </div>
             <button 

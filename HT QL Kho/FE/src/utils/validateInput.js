@@ -1,5 +1,5 @@
 /**
- * Validation utilities for Vinamilk ERP
+ * Validation utilities for VNPT Enterprise ERP
  */
 
 export const isValidPhone = (phone) => {

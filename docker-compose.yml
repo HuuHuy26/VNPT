@@ -1,44 +1,40 @@
 services:
-  # 1. Database Service (MySQL 8.0)
-  db:
-    image: mysql:8.0
-    container_name: erp_db
+  # 1. Database Service (MongoDB 8.0)
+  mongo:
+    image: mongo:8.0
+    container_name: vnpt_erp_mongo
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: quanly_erp
+      MONGO_INITDB_DATABASE: vnpt_erp
     ports:
-      - "3306:3306"
+      - "27017:27017"
     volumes:
-      - mysql_data:/var/lib/mysql
-      - ./database_erp.sql:/docker-entrypoint-initdb.d/01_database_erp.sql
+      - mongo_data:/data/db
     networks:
       - erp_network
 
-  # 2. Backend Service (Laravel API)
+  # 2. Backend Service (Node.js 22 + Express 5 + Mongoose)
   be:
     build:
       context: "./HT QL Kho/BE"
       dockerfile: Dockerfile
-    container_name: erp_be
+    container_name: vnpt_erp_be
     restart: always
     ports:
       - "8000:8000"
-    volumes:
-      - "./HT QL Kho/BE:/var/www/html"
-      - /var/www/html/vendor
-      - "./HT QL Kho/BE/.env.docker:/var/www/html/.env"
+    env_file:
+      - "./HT QL Kho/BE/.env.docker"
     depends_on:
-      - db
+      - mongo
     networks:
       - erp_network
 
-  # 3. Frontend Service (React + Nginx)
+  # 3. Frontend Service (React 19 + Vite 8 + Nginx)
   fe:
     build:
       context: "./HT QL Kho/FE"
       dockerfile: Dockerfile
-    container_name: erp_fe
+    container_name: vnpt_erp_fe
     restart: always
     ports:
       - "3000:80"
@@ -52,4 +48,4 @@ networks:
     driver: bridge
 
 volumes:
-  mysql_data:
+  mongo_data:

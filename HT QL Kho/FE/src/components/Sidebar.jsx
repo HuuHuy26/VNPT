@@ -1,78 +1,89 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Package, 
-  Boxes, 
-  Truck, 
-  ArrowDownLeft, 
-  ArrowUpRight, 
-  Clock, 
-  FileText, 
-  Building2, 
+import {
+  LayoutDashboard,
+  Cpu,
+  Boxes,
+  Truck,
+  ArrowDownLeft,
+  ArrowUpRight,
+  Clock,
+  FileText,
+  Building2,
   Building,
   Layers,
   AlertTriangle,
-  Heart,
-  Send
+  Radio,
+  Send,
 } from 'lucide-react';
 
 export default function Sidebar() {
   const navItems = [
     {
-      title: 'TỔNG QUAN',
+      title: 'TỔNG QUAN KHO',
       items: [
-        { name: 'Dashboard Kho', path: '/warehouse', icon: LayoutDashboard },
-      ]
+        { name: 'Dashboard Kho Thông Minh', path: '/warehouse', icon: LayoutDashboard },
+      ],
     },
     {
-      title: 'DANH MỤC CƠ BẢN',
+      title: 'DANH MỤC HẠ TẦNG',
       items: [
-        { name: 'Nguyên Vật Liệu', path: '/warehouse/master-data/materials', icon: Boxes },
-        { name: 'Sản Phẩm Vinamilk', path: '/warehouse/master-data/products', icon: Package },
-        { name: 'Nhà Cung Cấp', path: '/warehouse/master-data/suppliers', icon: Building2 },
-        { name: 'Kho & Vị Trí', path: '/warehouse/master-data/warehouses', icon: Building },
-      ]
+        { name: 'Linh Kiện & Bán Dẫn', path: '/warehouse/master-data/materials', icon: Boxes },
+        { name: 'Thiết Bị Viễn Thông VNPT', path: '/warehouse/master-data/products', icon: Cpu },
+        { name: 'Đối Tác Cung Ứng', path: '/warehouse/master-data/suppliers', icon: Building2 },
+        { name: 'Hệ Thống Kho & Vị Trí', path: '/warehouse/master-data/warehouses', icon: Building },
+      ],
     },
     {
-      title: 'QUẢN LÝ NHẬP KHO',
+      title: 'NGHIỆP VỤ NHẬP KHO',
       items: [
-        { name: 'Nhập NVL từ NCC', path: '/warehouse/inbound/materials', icon: ArrowDownLeft },
-        { name: 'Nhập SP từ Xưởng', path: '/warehouse/inbound/products', icon: Layers },
-      ]
+        { name: 'Nhập Linh Kiện từ NCC', path: '/warehouse/inbound/materials', icon: ArrowDownLeft },
+        { name: 'Nhập Thiết Bị từ Nhà Máy', path: '/warehouse/inbound/products', icon: Layers },
+      ],
     },
     {
-      title: 'QUẢN LÝ XUẤT KHO',
+      title: 'NGHIỆP VỤ XUẤT KHO',
       items: [
-        { name: 'Xuất NVL cho Xưởng', path: '/warehouse/outbound/materials', icon: ArrowUpRight },
-        { name: 'Xuất SP cho Đại Lý (FEFO)', path: '/warehouse/outbound/products', icon: Truck, highlight: true },
-      ]
+        { name: 'Cấp Linh Kiện cho SMT', path: '/warehouse/outbound/materials', icon: ArrowUpRight },
+        { name: 'Điều Phối Thiết Bị VNPT', path: '/warehouse/outbound/products', icon: Truck, highlight: true },
+      ],
     },
     {
-      title: 'TỒN KHO & LÔ HÀNG',
+      title: 'TỒN KHO & KIỂM ĐỊNH LÔ',
       items: [
-        { name: 'Tra Cứu Lô & HSD', path: '/warehouse/inventory/lots', icon: Clock },
-        { name: 'Cảnh Báo Tồn Kho (CF-FR56)', path: '/warehouse/inventory/alerts', icon: AlertTriangle },
-        { name: 'Đề Nghị Bổ Sung SP (CF-FR60)', path: '/warehouse/inventory/replenishments', icon: Send },
-      ]
+        { name: 'Tra Cứu Lô & Chu Kỳ FEFO', path: '/warehouse/inventory/lots', icon: Clock },
+        { name: 'Cảnh Báo Tồn Kho & Lô', path: '/warehouse/inventory/alerts', icon: AlertTriangle },
+        { name: 'Đề Nghị Nhà Máy Bổ Sung', path: '/warehouse/inventory/replenishments', icon: Send },
+      ],
     },
     {
-      title: 'BÁO CÁO & THỐNG KÊ',
+      title: 'BÁO CÁO CHUỖI CUNG ỨNG',
       items: [
-        { name: 'Nhập - Xuất - Tồn', path: '/warehouse/reports/summary', icon: FileText },
-      ]
-    }
+        { name: 'Tổng Hợp Nhập - Xuất - Tồn', path: '/warehouse/reports/summary', icon: FileText },
+      ],
+    },
   ];
 
   return (
-    <aside className="w-64 bg-[#FAF8F5] border-r border-slate-200/70 min-h-[calc(100vh-61px)] flex flex-col justify-between p-3 ">
-      <div className="space-y-5">
+    <aside className="w-64 bg-white border-r border-[#DCE6F2] min-h-[calc(100vh-64px)] flex flex-col justify-between p-3.5 shrink-0">
+      <div className="space-y-4">
+        {/* Module Header Badge */}
+        <div className="p-3 bg-gradient-to-r from-[#041E42] via-[#0052A5] to-[#0077E6] text-white rounded-2xl shadow-sm flex items-center gap-2.5">
+          <div className="p-2 bg-white/15 rounded-xl backdrop-blur-xs">
+            <Boxes className="w-5 h-5 text-cyan-300" />
+          </div>
+          <div>
+            <div className="text-[10px] uppercase font-extrabold tracking-widest text-cyan-200">VNPT WMS</div>
+            <div className="text-xs font-bold text-white">Quản Lý Kho Thông Minh</div>
+          </div>
+        </div>
+
         {navItems.map((group, groupIdx) => (
           <div key={groupIdx} className="space-y-1">
-            <h3 className="px-3 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <h3 className="px-3 text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
               {group.title}
             </h3>
-            <div className="space-y-1 mt-1">
+            <div className="space-y-0.5 mt-1">
               {group.items.map((item, itemIdx) => {
                 const Icon = item.icon;
                 return (
@@ -81,17 +92,17 @@ export default function Sidebar() {
                     to={item.path}
                     end={item.path === '/warehouse'}
                     className={({ isActive }) =>
-                      `flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                      `flex items-center gap-2.5 px-3 py-2.2 rounded-xl text-xs font-semibold transition-all duration-200 ${
                         isActive
-                          ? 'bg-[#0B2341] text-white shadow-sm  translate-x-1'
-                          : 'text-slate-600 hover:bg-blue-50/70 hover:text-[#0B2341]'
+                          ? 'bg-gradient-to-r from-[#0052A5] to-[#0077E6] text-white shadow-md shadow-[#0066CC]/20 translate-x-0.5'
+                          : 'text-slate-600 hover:bg-[#EBF5FF] hover:text-[#0052A5]'
                       }`
                     }
                   >
-                    <Icon className={`w-4 h-4 ${item.highlight ? 'text-amber-500 ' : ''}`} />
-                    <span>{item.name}</span>
+                    <Icon className={`w-4 h-4 shrink-0 ${item.highlight ? 'text-cyan-500' : ''}`} />
+                    <span className="truncate">{item.name}</span>
                     {item.highlight && (
-                      <span className="ml-auto text-[9px] bg-amber-600 text-white font-semibold px-2 py-0.5 rounded-full uppercase shadow-sm">
+                      <span className="ml-auto text-[9px] bg-[#00AEEF] text-white font-extrabold px-2 py-0.5 rounded-full uppercase shadow-2xs">
                         FEFO
                       </span>
                     )}
@@ -103,14 +114,14 @@ export default function Sidebar() {
         ))}
       </div>
 
-      {/* Eco Dairy Soft Card */}
-      <div className="p-4 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/60 rounded-lg text-emerald-900 text-xs shadow-sm space-y-1">
-        <div className="font-bold flex items-center space-x-1.5 text-emerald-800">
-          <Heart className="w-4 h-4 text-emerald-600 fill-emerald-500" />
-          <span>Vinamilk Green Farm</span>
+      {/* VNPT Smart Logistics Card */}
+      <div className="p-3.5 bg-gradient-to-br from-[#EBF5FF] to-cyan-50/70 border border-[#0066CC]/20 rounded-2xl text-[#041E42] text-xs shadow-2xs space-y-1 mt-4">
+        <div className="font-bold flex items-center gap-1.5 text-[#0052A5]">
+          <Radio className="w-4 h-4 text-[#00AEEF]" />
+          <span>VNPT Smart Logistics</span>
         </div>
-        <p className="text-[11px] text-emerald-700 leading-relaxed font-medium">
-          Nông trại sinh thái 100% thiên nhiên, nâng tầm vóc Việt.
+        <p className="text-[11px] text-slate-600 leading-relaxed font-medium">
+          Đồng bộ định danh QR/MAC & điều phối thiết bị hạ tầng số 63 tỉnh thành.
         </p>
       </div>
     </aside>

@@ -1,5 +1,5 @@
 /**
- * Helper utility to generate clean auto-incrementing codes for Vinamilk ERP forms.
+ * Helper utility to generate clean auto-incrementing codes for VNPT ERP forms.
  */
 
 export function generateAutoCode(list = [], codeProp = 'id', prefix = 'CODE', digitCount = 3, includeDate = false) {

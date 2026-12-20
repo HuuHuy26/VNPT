@@ -372,7 +372,7 @@ export default function ProductionOrders() {
                 <input
                   type="text"
                   required
-                  placeholder="VD: Sản xuất 10.000 hộp Sữa Tươi Tiệt Trùng 100% 180ml"
+                  placeholder="VD: Lệnh sản xuất 5.000 Modem Quang GPON ONT iGate GW040-H"
                   value={formData.tenLenh}
                   onChange={(e) => setFormData({ ...formData, tenLenh: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 focus:ring-2 focus:ring-blue-500 font-medium"

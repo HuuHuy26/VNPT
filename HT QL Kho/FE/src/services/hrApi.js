@@ -26,9 +26,9 @@ const api = axios.create({
 // Interceptor tự động gắn role và thông tin người dùng từ localStorage
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    const role = localStorage.getItem('vinamilk_hr_role') || 'QuanLyNhanSu';
-    const phone = localStorage.getItem('vinamilk_hr_user_phone') || '';
-    const name = localStorage.getItem('vinamilk_hr_user_name') || 'Quản lý nhân sự';
+    const role = localStorage.getItem('vnpt_hr_role') || 'QuanLyNhanSu';
+    const phone = localStorage.getItem('vnpt_hr_user_phone') || '';
+    const name = localStorage.getItem('vnpt_hr_user_name') || 'Quản lý nhân sự';
 
     config.headers['X-User-Role'] = role;
     if (phone) config.headers['X-User-Phone'] = phone;

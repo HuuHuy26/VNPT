@@ -309,7 +309,7 @@ export default function ProductionProducts() {
                 <input
                   type="text"
                   required
-                  placeholder="VD: Sữa Chua Uống Men Sống Probi Việt Quất 65ml"
+                  placeholder="VD: Thiết Bị Mesh Wi-Fi 6 iGate EW12ST"
                   value={formData.tenSanPham}
                   onChange={(e) => setFormData({ ...formData, tenSanPham: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"

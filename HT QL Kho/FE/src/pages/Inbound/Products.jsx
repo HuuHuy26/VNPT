@@ -313,7 +313,7 @@ export default function InboundProducts() {
         <div>
           <h1 className="text-xl font-bold text-[#001E50] flex items-center space-x-2">
             <Layers className="w-6 h-6 text-blue-600" />
-            <span>Quản Lý Phiếu Nhập Sản Phẩm (Thành Phẩm Vinamilk)</span>
+            <span>Quản Lý Phiếu Nhập Thiết Bị Thành Phẩm VNPT</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Quy trình bàn giao: Lập phiếu &rarr; Quản lý duyệt &rarr; Xác nhận lấy hàng &rarr; Cập nhật Tồn kho FEFO
@@ -831,12 +831,12 @@ export default function InboundProducts() {
             <div className="space-y-6 text-slate-900 font-serif">
               <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4">
                 <div>
-                  <h1 className="text-base font-extrabold uppercase tracking-wide text-[#001E50]">CÔNG TY CỔ PHẦN SỮA VIỆT NAM (VINAMILK)</h1>
-                  <p className="text-xs text-slate-600 font-sans mt-0.5">Nhà Máy Sữa Thống Nhất - Kho Thành Phẩm Trung Tâm</p>
+                  <h1 className="text-base font-extrabold uppercase tracking-wide text-[#0052A5]">TẬP ĐOÀN BƯU CHÍNH VIỄN THÔNG VIỆT NAM (VNPT)</h1>
+                  <p className="text-xs text-slate-600 font-sans mt-0.5">Nhà Máy Công Nghệ Cao Hòa Lạc - Kho Tổng Thiết Bị Viễn Thông</p>
                   <p className="text-xs text-slate-600 font-sans">Địa chỉ: Số 10 Tân Trào, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh</p>
                 </div>
                 <div className="text-right font-sans">
-                  <div className="text-xs font-bold font-mono text-slate-800">Mẫu số: 01-VT/VNM</div>
+                  <div className="text-xs font-bold font-mono text-slate-800">Mẫu số: 01-VT/VNPT</div>
                   <div className="text-[11px] text-slate-500 italic">Ban hành theo Thông tư 200/2014/TT-BTC</div>
                 </div>
               </div>
@@ -851,7 +851,7 @@ export default function InboundProducts() {
                 <div><span className="font-bold">Họ tên người lập phiếu:</span> {selectedReceipt.nhan_vien_tao?.hoTen || selectedReceipt.maNVTao}</div>
                 <div><span className="font-bold">Trạng thái phiếu:</span> <span className="uppercase font-bold">{selectedReceipt.trangThai}</span></div>
                 <div><span className="font-bold">Căn cứ YC xuất SP:</span> {selectedReceipt.maPhieuYCXSP || 'Bàn giao trực tiếp'}</div>
-                <div><span className="font-bold">Địa điểm nhập kho:</span> Kho Thành Phẩm Trung Tâm Vinamilk</div>
+                <div><span className="font-bold">Địa điểm nhập kho:</span> Kho Tổng Thiết Bị Viễn Thông KCN Hòa Lạc</div>
                 <div className="col-span-2"><span className="font-bold">Ghi chú:</span> {selectedReceipt.ghiChu}</div>
               </div>
 

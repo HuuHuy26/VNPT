@@ -132,10 +132,10 @@ export default function Materials() {
         <div>
           <h1 className="text-xl font-bold text-[#0B2341] flex items-center space-x-2">
             <Boxes className="w-6 h-6 text-blue-600" />
-            <span>Danh Mục Nguyên Vật Liệu Vinamilk</span>
+            <span>Danh Mục Linh Kiện & Vật Tư Điện Tử VNPT</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Quản lý nguyên vật liệu thô (Sữa tươi thô, đường, bao bì...) phục vụ các nhà máy sản xuất Vinamilk
+            Quản lý linh kiện vi mạch bán dẫn, BOSA quang, bo mạch PCB & vỏ ABS phục vụ Nhà máy sản xuất thiết bị VNPT
           </p>
         </div>
         <button

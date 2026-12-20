@@ -53,7 +53,7 @@ export default function InventoryLots() {
             <span>Tra Cứu Tồn Kho Theo Lô & Hạn Sử Dụng (FEFO)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Quản lý chi tiết từng lô sản phẩm thành phẩm & nguyên vật liệu thô trong kho Vinamilk
+            Quản lý chi tiết từng lô thiết bị viễn thông thành phẩm & linh kiện bán dẫn trong hệ thống kho VNPT
           </p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function InventoryLots() {
           className="bg-slate-50 border border-slate-200 text-xs rounded-lg px-3 py-2 text-slate-700 font-medium outline-none"
         >
           <option value="">Tất cả Loại Lô Tồn Kho</option>
-          <option value="product">Chỉ Lô Thành Phẩm Sữa</option>
+          <option value="product">Chỉ Lô Thiết Bị Viễn Thông</option>
           <option value="material">Chỉ Lô Nguyên Vật Liệu</option>
         </select>
         <button type="submit" className="bg-[#0B2341] hover:bg-blue-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition cursor-pointer">

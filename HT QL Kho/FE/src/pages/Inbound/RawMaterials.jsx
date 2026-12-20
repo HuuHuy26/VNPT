@@ -221,7 +221,7 @@ export default function InboundRawMaterials() {
             <span>Nhập Kho Nguyên Vật Liệu (Từ Nhà Cung Cấp)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Quản lý tiếp nhận sữa thô, đường, bao bì từ các nông trại & đối tác Vinamilk (CF-FR14 - CF-FR22)
+            Quản lý tiếp nhận vi mạch bán dẫn, BOSA quang, PCB & phụ kiện từ đối tác cung ứng VNPT (CF-FR14 - CF-FR22)
           </p>
         </div>
         <button
@@ -507,7 +507,7 @@ export default function InboundRawMaterials() {
                     rows="2"
                     value={formData.ghiChu}
                     onChange={(e) => setFormData({ ...formData, ghiChu: e.target.value })}
-                    placeholder="VD: Nhập lô sữa tươi thô tiêu chuẩn Organic Mộc Châu..."
+                    placeholder="VD: Nhập lô Chipset Wi-Fi 6 Qualcomm chuẩn phòng sạch ESD..."
                     className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2"
                   ></textarea>
                 </div>
@@ -539,7 +539,7 @@ export default function InboundRawMaterials() {
           <div className="bg-white rounded-lg shadow-sm max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto print:m-0 print:p-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
-                <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">VINAMILK ERP - PHÂN HỆ QUẢN LÝ KHO</span>
+                <span className="text-[10px] font-bold text-[#0066CC] uppercase tracking-widest">VNPT ENTERPRISE ERP - PHÂN HỆ QUẢN LÝ KHO</span>
                 <h2 className="text-lg font-bold text-[#0B2341]">PHIẾU NHẬP KHO NGUYÊN VẬT LIỆU</h2>
               </div>
               <div className="text-right font-mono text-xs">
