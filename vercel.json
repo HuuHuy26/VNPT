@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "installCommand": "npm --prefix \"HT QL Kho/FE\" install",
+  "buildCommand": "npm --prefix \"HT QL Kho/FE\" run build",
+  "outputDirectory": "HT QL Kho/FE/dist",
+  "rewrites": [
+    { "source": "/((?!assets/|images/|favicon\\.svg).*)", "destination": "/index.html" }
+  ]
+}
