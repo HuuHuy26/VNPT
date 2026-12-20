@@ -99,10 +99,24 @@ router.get('/dashboard', asyncHandler(async (_req, res) => {
   const latestPayrollTotal = latestPayrolls.reduce((s, b) => s + Number(b.tongThucNhan || 0), 0);
 
   const byDeptMap = new Map();
+  for (const pb of pbs) {
+    byDeptMap.set(pb.maPhongBan, {
+      maPhongBan: pb.maPhongBan,
+      tenPhongBan: pb.tenPhongBan,
+      count: 0,
+      soLuong: 0,
+    });
+  }
   for (const nv of nvs) {
     const key = nv.maPhongBan || 'KHAC';
-    const cur = byDeptMap.get(key) || { maPhongBan: key, tenPhongBan: pbMap.get(key)?.tenPhongBan || 'Khác', count: 0 };
+    const cur = byDeptMap.get(key) || {
+      maPhongBan: key,
+      tenPhongBan: pbMap.get(key)?.tenPhongBan || 'Khác',
+      count: 0,
+      soLuong: 0,
+    };
     cur.count += 1;
+    cur.soLuong += 1;
     byDeptMap.set(key, cur);
   }
 
@@ -118,11 +132,39 @@ router.get('/dashboard', asyncHandler(async (_req, res) => {
       };
     });
 
+  const activeCount = nvs.filter((n) => n.trangThai === 'Đang làm việc').length;
+  const resignedCount = nvs.filter((n) => n.trangThai !== 'Đang làm việc').length;
+  const isLatestLocked = latestPayrolls.length > 0 && latestPayrolls.every((b) => b.trangThai === 'DaKhoa');
+  const cvMap = toMap(cvs, 'maChucVu');
+  const recentEmployees = [...nvs]
+    .sort((a, b) => String(b.ngayVaoLam || '').localeCompare(String(a.ngayVaoLam || '')))
+    .slice(0, 6)
+    .map((nv) => ({
+      ...nv,
+      phongBan: pbMap.get(nv.maPhongBan) || null,
+      phong_ban: pbMap.get(nv.maPhongBan) || null,
+      chucVu: cvMap.get(nv.maChucVu) || null,
+      chuc_vu: cvMap.get(nv.maChucVu) || null,
+    }));
+
   res.json({
     success: true,
     data: {
+      // Exact keys expected by HRDashboard.jsx
+      tongNhanVien: activeCount,
+      tongNghiViec: resignedCount,
+      tongPhongBan: pbs.length,
+      tongChucVu: cvs.length,
+      tongHopDongHieuLuc: hds.filter((h) => h.trangThai === 'Hiệu lực').length,
+      kyLuongGanNhat: latestMonth,
+      quyLuongThangGanNhat: latestPayrollTotal,
+      trangThaiKhoaKyLuong: isLatestLocked,
+      coCauPhongBan: Array.from(byDeptMap.values()),
+      nhanVienMoi: recentEmployees,
+
+      // English aliases for API consumers
       totalEmployees: nvs.length,
-      activeEmployees: nvs.filter((n) => n.trangThai === 'Đang làm việc').length,
+      activeEmployees: activeCount,
       totalDepartments: pbs.length,
       totalPositions: cvs.length,
       activeContracts: hds.filter((h) => h.trangThai === 'Hiệu lực').length,
@@ -138,29 +180,106 @@ router.get('/dashboard', asyncHandler(async (_req, res) => {
 }));
 
 router.get('/reports/staff', asyncHandler(async (_req, res) => {
-  const [nvs, maps] = await Promise.all([NhanVien.find().sort({ maNV: 1 }).lean(), loadHRMaps()]);
-  res.json({ success: true, data: nvs.map((nv) => hydrateEmployee(nv, maps)) });
+  const [nvs, pbs, hds] = await Promise.all([
+    NhanVien.find().sort({ maNV: 1 }).lean(),
+    PhongBan.find().sort({ maPhongBan: 1 }).lean(),
+    HopDong.find({ trangThai: 'Hiệu lực' }).lean(),
+  ]);
+
+  const countBy = (arr, fn) => {
+    const map = new Map();
+    for (const item of arr) {
+      const k = fn(item) || 'Khác';
+      map.set(k, (map.get(k) || 0) + 1);
+    }
+    return map;
+  };
+
+  const gioiTinh = Array.from(countBy(nvs, (x) => x.gioiTinh || 'Nam').entries())
+    .map(([k, soLuong]) => ({ gioiTinh: k, soLuong }));
+
+  const trinhDo = Array.from(countBy(nvs, (x) => x.trinhDo || 'Đại học').entries())
+    .map(([k, soLuong]) => ({ trinhDo: k, soLuong }));
+
+  const loaiHopDong = Array.from(countBy(hds, (x) => x.loaiHopDong || 'Không xác định').entries())
+    .map(([k, soLuong]) => ({ loaiHopDong: k, soLuong }));
+
+  const phongBan = pbs.map((pb) => {
+    const staff = nvs.filter((n) => n.maPhongBan === pb.maPhongBan);
+    return {
+      maPhongBan: pb.maPhongBan,
+      tenPhongBan: pb.tenPhongBan,
+      dang_lam_viec: staff.filter((s) => s.trangThai === 'Đang làm việc').length,
+      da_nghi_viec: staff.filter((s) => s.trangThai !== 'Đang làm việc').length,
+    };
+  });
+
+  res.json({
+    success: true,
+    data: {
+      gioiTinh,
+      trinhDo,
+      loaiHopDong,
+      phongBan,
+    },
+  });
 }));
 
 router.get('/reports/payroll', asyncHandler(async (req, res) => {
   const { thang } = req.query;
   const filter = thang ? { thang } : {};
-  const [bls, maps] = await Promise.all([BangLuong.find(filter).lean(), loadHRMaps()]);
-  bls.sort((a, b) => monthSortKey(b.thang) - monthSortKey(a.thang));
+  const [bls, pbs, maps] = await Promise.all([
+    BangLuong.find(filter).lean(),
+    PhongBan.find().sort({ maPhongBan: 1 }).lean(),
+    loadHRMaps(),
+  ]);
+
+  const months = [...new Set(bls.map((b) => b.thang))].sort((a, b) => monthSortKey(b) - monthSortKey(a));
+  const theoKy = months.map((m) => {
+    const rows = bls.filter((b) => b.thang === m);
+    const allLocked = rows.length > 0 && rows.every((r) => r.trangThai === 'DaKhoa');
+    return {
+      thang: m,
+      tongNhanVien: rows.length,
+      tongLuongCoBan: rows.reduce((s, r) => s + Number(r.luongCoBan || 0), 0),
+      tongPhuCap: rows.reduce((s, r) => s + Number(r.phuCap || 0), 0),
+      tongTangCa: rows.reduce((s, r) => s + Number(r.luongTangCa || 0), 0),
+      tongKhauTru: rows.reduce((s, r) => s + Number(r.khauTru || 0), 0),
+      tongThucNhan: rows.reduce((s, r) => s + Number(r.tongThucNhan || 0), 0),
+      trangThai: allLocked ? 'DaKhoa' : 'TamTinh',
+    };
+  });
+
+  const kyBaoCao = thang || months[0] || '12/2026';
+  const periodRows = bls.filter((b) => b.thang === kyBaoCao);
+  const theoPhongBan = pbs.map((pb) => {
+    const rows = periodRows.filter((b) => maps.nvMap.get(b.maNV)?.maPhongBan === pb.maPhongBan);
+    return {
+      maPhongBan: pb.maPhongBan,
+      tenPhongBan: pb.tenPhongBan,
+      soNhanSu: rows.length,
+      tongChiPhi: rows.reduce((s, r) => s + Number(r.tongThucNhan || 0), 0),
+    };
+  }).filter((d) => d.soNhanSu > 0);
+
   const totalGross = bls.reduce((s, b) => s + Number(b.luongCoBan || 0) + Number(b.phuCap || 0) + Number(b.luongTangCa || 0), 0);
   const totalDeduction = bls.reduce((s, b) => s + Number(b.khauTru || 0), 0);
   const totalNet = bls.reduce((s, b) => s + Number(b.tongThucNhan || 0), 0);
+
   res.json({
     success: true,
     data: {
+      kyBaoCao,
+      theoKy,
+      theoPhongBan,
       totalGross,
       totalDeduction,
       totalNet,
-      records: bls.map((b) => ({
-        ...b,
-        nhanVien: maps.nvMap.get(b.maNV) || null,
-        nhan_vien: maps.nvMap.get(b.maNV) || null,
-      })),
+      records: bls.map((b) => {
+        const nv = maps.nvMap.get(b.maNV);
+        const hnv = nv ? hydrateEmployee(nv, maps) : null;
+        return { ...b, nhanVien: hnv, nhan_vien: hnv };
+      }),
     },
   });
 }));
@@ -458,7 +577,11 @@ router.get('/timesheets', asyncHandler(async (req, res) => {
   list.sort((a, b) => monthSortKey(b.thang) - monthSortKey(a.thang) || a.maNV.localeCompare(b.maNV));
   res.json({
     success: true,
-    data: list.map((b) => ({ ...b, nhanVien: maps.nvMap.get(b.maNV) || null, nhan_vien: maps.nvMap.get(b.maNV) || null })),
+    data: list.map((b) => {
+      const nv = maps.nvMap.get(b.maNV);
+      const hnv = nv ? hydrateEmployee(nv, maps) : null;
+      return { ...b, nhanVien: hnv, nhan_vien: hnv };
+    }),
   });
 }));
 
@@ -528,13 +651,17 @@ router.get('/payroll', asyncHandler(async (req, res) => {
   list.sort((a, b) => monthSortKey(b.thang) - monthSortKey(a.thang) || a.maNV.localeCompare(b.maNV));
   res.json({
     success: true,
-    data: list.map((b) => ({
-      ...b,
-      nhanVien: maps.nvMap.get(b.maNV) || null,
-      nhan_vien: maps.nvMap.get(b.maNV) || null,
-      bangCong: bcMap.get(b.maBangCong) || null,
-      bang_cong: bcMap.get(b.maBangCong) || null,
-    })),
+    data: list.map((b) => {
+      const nv = maps.nvMap.get(b.maNV);
+      const hnv = nv ? hydrateEmployee(nv, maps) : null;
+      return {
+        ...b,
+        nhanVien: hnv,
+        nhan_vien: hnv,
+        bangCong: bcMap.get(b.maBangCong) || null,
+        bang_cong: bcMap.get(b.maBangCong) || null,
+      };
+    }),
   });
 }));
 
@@ -621,21 +748,28 @@ router.post('/payroll/unlock', asyncHandler(async (req, res) => {
 
 router.get('/payroll/export', asyncHandler(async (req, res) => {
   const { thang } = req.query;
-  const filter = thang ? { thang } : {};
-  const [list, maps] = await Promise.all([BangLuong.find(filter).lean(), loadHRMaps()]);
-  const rows = list.map((b) => ({
-    maBangLuong: b.maBangLuong,
-    maNV: b.maNV,
-    hoTen: maps.nvMap.get(b.maNV)?.hoTen || '',
-    thang: b.thang,
-    luongCoBan: b.luongCoBan,
-    phuCap: b.phuCap,
-    luongTangCa: b.luongTangCa,
-    khauTru: b.khauTru,
-    tongThucNhan: b.tongThucNhan,
-    trangThai: b.trangThai,
-  }));
-  res.json({ success: true, data: rows });
+  const targetMonth = thang || '12/2026';
+  const [list, maps] = await Promise.all([BangLuong.find({ thang: targetMonth }).sort({ maNV: 1 }).lean(), loadHRMaps()]);
+  const chiTiet = list.map((b) => {
+    const nv = maps.nvMap.get(b.maNV);
+    const hnv = nv ? hydrateEmployee(nv, maps) : null;
+    return {
+      ...b,
+      nhanVien: hnv,
+      nhan_vien: hnv,
+    };
+  });
+  res.json({
+    success: true,
+    data: {
+      thang: targetMonth,
+      tongNhanSu: chiTiet.length,
+      tongQuyLuong: chiTiet.reduce((s, r) => s + Number(r.tongThucNhan || 0), 0),
+      tongKhauTruBaoHiem: chiTiet.reduce((s, r) => s + Number(r.khauTru || 0), 0),
+      tongPhuCap: chiTiet.reduce((s, r) => s + Number(r.phuCap || 0), 0),
+      chiTiet,
+    },
+  });
 }));
 
 // =============================================================================

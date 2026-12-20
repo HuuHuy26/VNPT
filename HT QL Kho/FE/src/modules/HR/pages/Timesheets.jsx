@@ -23,7 +23,7 @@ export default function HRTimesheets() {
   const [loading, setLoading] = useState(true);
 
   // Month selector (MM/YYYY)
-  const currentMonth = '09/2026';
+  const currentMonth = '12/2026';
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
 
   // Filters
@@ -169,7 +169,7 @@ export default function HRTimesheets() {
   };
 
   // Month options
-  const monthOptions = ['09/2026', '08/2026', '07/2026', '06/2026'];
+  const monthOptions = ['12/2026', '11/2026', '10/2026', '09/2026'];
 
   return (
     <div className="space-y-6 pb-12">

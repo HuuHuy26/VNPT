@@ -22,7 +22,7 @@ const formatCurrency = (val) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(Number(val || 0));
 
 export default function HRPayroll() {
-  const currentMonth = '09/2026';
+  const currentMonth = '12/2026';
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [payrolls, setPayrolls] = useState([]);
   const [departments, setDepartments] = useState([]);
@@ -117,7 +117,7 @@ export default function HRPayroll() {
 
   // Lock payroll month (HR-BR04)
   const handleLockPayroll = async () => {
-    if (!window.confirm(`Xác nhận chốt số liệu và khóa sổ bảng lương kỳ ${selectedMonth}? Sau khi khóa, số liệu sẽ được chuyển sang Phân hệ Quản lý Thu Chi (Phiếu Chi).`)) {
+    if (!window.confirm(`Xác nhận chốt số liệu và khóa sổ bảng lương kỳ ${selectedMonth}? Sau khi khóa, số liệu sẽ sẵn sàng xuất báo cáo và lưu vết kiểm toán.`)) {
       return;
     }
     try {
@@ -193,7 +193,7 @@ export default function HRPayroll() {
     }
   };
 
-  const monthOptions = ['09/2026', '08/2026', '07/2026', '06/2026'];
+  const monthOptions = ['12/2026', '11/2026', '10/2026', '09/2026'];
 
   return (
     <div className="space-y-6 pb-12">
@@ -579,7 +579,7 @@ export default function HRPayroll() {
             </div>
 
             <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">File sẵn sàng liên thông sang Phân hệ Quản lý Thu Chi</span>
+              <span className="text-[11px] text-slate-500">Báo cáo quỹ lương đã xác thực và đồng bộ từ MongoDB (vnpt_erp)</span>
               <div className="flex space-x-2">
                 <button
                   onClick={() => window.print()}
