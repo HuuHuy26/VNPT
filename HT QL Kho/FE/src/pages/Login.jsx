@@ -132,10 +132,6 @@ export default function Login() {
               <h1 className="text-2xl sm:text-3xl font-black text-[#041E42] font-display tracking-tight">
                 Đăng Nhập Hệ Thống ERP
               </h1>
-              <p className="text-slate-500 text-xs mt-1.5 leading-relaxed">
-                Nền tảng quản trị hợp nhất 3 phân hệ cốt lõi: <strong>Kho Thông Minh</strong> &bull;{' '}
-                <strong>Sản Xuất Thiết Bị Viễn Thông</strong> &bull; <strong>Nhân Sự & Tiền Lương</strong>.
-              </p>
             </div>
 
             {error && (
@@ -147,7 +143,7 @@ export default function Login() {
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Tài khoản công vụ / Số điện thoại VinaPhone
+                  Tài khoản / SĐT
                 </label>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
@@ -158,13 +154,13 @@ export default function Login() {
                     value={soDienThoai}
                     onChange={(e) => setSoDienThoai(e.target.value)}
                     className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAFD] border border-[#DCE6F2] rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0066CC] focus:border-[#0066CC] transition"
-                    placeholder="Nhập: quanly, nhanvien hoặc 0911234567"
+                    placeholder="Nhập tài khoản hoặc SĐT"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu SSO</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu</label>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                     <Lock className="h-4 w-4" />
@@ -174,7 +170,7 @@ export default function Login() {
                     value={matKhau}
                     onChange={(e) => setMatKhau(e.target.value)}
                     className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAFD] border border-[#DCE6F2] rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0066CC] focus:border-[#0066CC] transition"
-                    placeholder="Mặc định: 123456"
+                    placeholder="Nhập mật khẩu"
                   />
                 </div>
               </div>
@@ -184,7 +180,7 @@ export default function Login() {
                 disabled={loading}
                 className="w-full bg-gradient-to-r from-[#0052A5] via-[#0066CC] to-[#0095E8] hover:from-[#004085] hover:to-[#0077CC] text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-[#0066CC]/25 text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{loading ? 'Đang xác thực SSO...' : 'Đăng Nhập Cổng VNPT ERP'}</span>
+                <span>{loading ? 'Đang đăng nhập...' : 'Đăng nhập cổng VNPT'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
@@ -192,7 +188,7 @@ export default function Login() {
 
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
             <span>© Tập đoàn Bưu chính Viễn thông Việt Nam</span>
-            <span className="font-mono text-[#0066CC] font-semibold">v2.0 · Hòa Lạc Hub</span>
+            <span className="text-[#0066CC] font-semibold">v3.1 · Hòa Lạc Hub</span>
           </div>
         </div>
 
@@ -288,7 +284,7 @@ export default function Login() {
 
           <div className="relative z-10 mt-5 pt-3 border-t border-white/15 text-[11px] text-cyan-200/80 flex items-center justify-between">
             <span>Tổ hợp Công nghệ Cao Hòa Lạc</span>
-            <span className="font-mono">quanly_erp · 3 Phân hệ</span>
+            <span>vnpt_erp · 3 Phân hệ</span>
           </div>
         </div>
       </div>
