@@ -285,7 +285,7 @@ router.get('/reports/payroll', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 1. EMPLOYEES (HR-FR01 -> HR-FR04, HR-BR06)
+// 1. EMPLOYEES
 // =============================================================================
 
 router.get('/employees', asyncHandler(async (req, res) => {
@@ -374,7 +374,7 @@ router.put('/employees/:id', asyncHandler(async (req, res) => {
 
 router.delete('/employees/:id', asyncHandler(async (req, res) => {
   const maNV = req.params.id;
-  // HR-BR06: block deletion if employee has contracts, timesheets, payroll, or operational history
+  // block deletion if employee has contracts, timesheets, payroll, or operational history
   const [hasHD, hasBC, hasBL, hasPNNVL, hasPNSP, hasPXNVL, hasPXSP, hasLSX] = await Promise.all([
     HopDong.exists({ maNV }),
     BangCong.exists({ maNV }),
@@ -388,7 +388,7 @@ router.delete('/employees/:id', asyncHandler(async (req, res) => {
   if (hasHD || hasBC || hasBL || hasPNNVL || hasPNSP || hasPXNVL || hasPXSP || hasLSX) {
     return sendError(
       res, 409,
-      `Không thể xóa nhân viên ${maNV} do đã phát sinh hợp đồng, bảng công/lương hoặc chứng từ kho/sản xuất (HR-BR06). Vui lòng chuyển trạng thái "Đã nghỉ việc".`
+      `Không thể xóa nhân viên ${maNV} do đã phát sinh hợp đồng, bảng công/lương hoặc chứng từ kho/sản xuất. Vui lòng chuyển trạng thái "Đã nghỉ việc".`
     );
   }
   const deleted = await NhanVien.findOneAndDelete({ maNV }).lean();
@@ -398,7 +398,7 @@ router.delete('/employees/:id', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 2. DEPARTMENTS & POSITIONS (HR-FR05 -> HR-FR08)
+// 2. DEPARTMENTS & POSITIONS
 // =============================================================================
 
 router.get('/departments', asyncHandler(async (_req, res) => {
@@ -437,7 +437,7 @@ router.put('/departments/:id', asyncHandler(async (req, res) => {
 
 router.delete('/departments/:id', asyncHandler(async (req, res) => {
   const hasStaff = await NhanVien.exists({ maPhongBan: req.params.id });
-  if (hasStaff) return sendError(res, 409, `Không thể xóa phòng ban ${req.params.id} vì đang có nhân viên trực thuộc (HR-FR07).`);
+  if (hasStaff) return sendError(res, 409, `Không thể xóa phòng ban ${req.params.id} vì đang có nhân viên trực thuộc.`);
   const deleted = await PhongBan.findOneAndDelete({ maPhongBan: req.params.id }).lean();
   if (!deleted) return sendError(res, 404, `Không tìm thấy phòng ban ${req.params.id}.`);
   res.json({ success: true, message: `Đã xóa phòng ban ${req.params.id}.` });
@@ -486,7 +486,7 @@ router.delete('/positions/:id', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 3. CONTRACTS (HR-BR01, HR-BR08)
+// 3. CONTRACTS
 // =============================================================================
 
 router.get('/contracts', asyncHandler(async (req, res) => {
@@ -517,9 +517,9 @@ router.post('/contracts', asyncHandler(async (req, res) => {
     return sendError(res, 422, 'Vui lòng điền đầy đủ mã NV, loại hợp đồng và ngày hiệu lực.');
   }
   const salary = Number(mucLuongCoBan || 0);
-  if (salary <= 0) return sendError(res, 422, 'Mức lương cơ bản phải lớn hơn 0 (HR-BR08).');
+  if (salary <= 0) return sendError(res, 422, 'Mức lương cơ bản phải lớn hơn 0.');
 
-  // HR-BR01: expire previous active contract if new contract is Hiệu lực
+  // expire previous active contract if new contract is Hiệu lực
   const status = trangThai || 'Hiệu lực';
   if (status === 'Hiệu lực') {
     await HopDong.updateMany({ maNV, trangThai: 'Hiệu lực' }, { $set: { trangThai: 'Hết hiệu lực' } });
@@ -535,7 +535,7 @@ router.put('/contracts/:id', asyncHandler(async (req, res) => {
   const doc = await HopDong.findOne({ maHopDong: req.params.id });
   if (!doc) return sendError(res, 404, `Không tìm thấy hợp đồng ${req.params.id}.`);
   if (req.body.mucLuongCoBan !== undefined && Number(req.body.mucLuongCoBan) <= 0) {
-    return sendError(res, 422, 'Mức lương cơ bản phải lớn hơn 0 (HR-BR08).');
+    return sendError(res, 422, 'Mức lương cơ bản phải lớn hơn 0.');
   }
   if (req.body.trangThai === 'Hiệu lực' && doc.trangThai !== 'Hiệu lực') {
     await HopDong.updateMany({ maNV: doc.maNV, trangThai: 'Hiệu lực', maHopDong: { $ne: doc.maHopDong } }, { $set: { trangThai: 'Hết hiệu lực' } });
@@ -558,7 +558,7 @@ router.delete('/contracts/:id', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 4. TIMESHEETS (HR-BR02, BR03, BR04)
+// 4. TIMESHEETS
 // =============================================================================
 
 router.get('/timesheets', asyncHandler(async (req, res) => {
@@ -590,7 +590,7 @@ router.post('/timesheets', asyncHandler(async (req, res) => {
   if (!maNV || !thang) return sendError(res, 422, 'Mã nhân viên và tháng chấm công là bắt buộc.');
   const existing = await BangCong.findOne({ maNV, thang }).lean();
   if (existing?.trangThai === 'DaKhoa') {
-    return sendError(res, 409, `Bảng công tháng ${thang} của ${maNV} đã khóa (HR-BR04).`);
+    return sendError(res, 409, `Bảng công tháng ${thang} của ${maNV} đã khóa.`);
   }
   const code = existing?.maBangCong || `BC-${ymFromMonth(thang)}-${maNV}`;
   const doc = await BangCong.findOneAndUpdate(
@@ -634,7 +634,7 @@ router.post('/timesheets/lock', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 5. PAYROLL (HR-FR17, HR-FR18, HR-FR20)
+// 5. PAYROLL
 // =============================================================================
 
 router.get('/payroll', asyncHandler(async (req, res) => {
@@ -773,7 +773,7 @@ router.get('/payroll/export', asyncHandler(async (req, res) => {
 }));
 
 // =============================================================================
-// 6. ACCOUNTS & AUTH (HR-FR21 -> HR-FR24, HR-BR11)
+// 6. ACCOUNTS & AUTH
 // =============================================================================
 
 router.get('/accounts', asyncHandler(async (_req, res) => {
@@ -827,7 +827,7 @@ router.post('/auth/change-password', asyncHandler(async (req, res) => {
     return sendError(res, 422, 'Mật khẩu mới phải có tối thiểu 6 ký tự.');
   }
   if (String(matKhauMoi) === '123456') {
-    return sendError(res, 422, 'Mật khẩu mới không được trùng mật khẩu mặc định 123456 (HR-BR11).');
+    return sendError(res, 422, 'Mật khẩu mới không được trùng mật khẩu mặc định 123456.');
   }
   let nv = null;
   if (maNV) nv = await NhanVien.findOne({ maNV }).lean();

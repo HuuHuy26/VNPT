@@ -109,7 +109,7 @@ export default function MaterialRequests() {
         <div>
           <h1 className="text-xl font-extrabold text-[#001E50] flex items-center space-x-2.5">
             <Boxes className="w-6 h-6 text-blue-600" />
-            <span>Phiếu Yêu Cầu & Cấp Phát Nguyên Vật Liệu (PR-FR13 → PR-FR17)</span>
+            <span>Phiếu Yêu Cầu & Cấp Phát Nguyên Vật Liệu</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Gửi yêu cầu vật tư từ Xưởng sang Kho, kiểm tra tồn kho khả dụng thời gian thực và quản lý định mức tiêu hao

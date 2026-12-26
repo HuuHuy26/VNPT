@@ -139,7 +139,7 @@ export default function ProductionProducts() {
             <span className="p-2 bg-indigo-50 text-indigo-700 rounded-xl">
               <Package className="w-6 h-6" />
             </span>
-            <h1 className="text-xl font-black text-slate-800">Quản Lý Danh Mục Sản Phẩm (PR-FR01 — PR-FR06)</h1>
+            <h1 className="text-xl font-black text-slate-800">Quản Lý Danh Mục Sản Phẩm</h1>
           </div>
           <p className="text-xs text-slate-500 mt-1.5 ml-10">
             Sản phẩm do phân hệ Sản xuất sở hữu và quản lý duy nhất. Dữ liệu tự động đồng bộ sang phân hệ Kho (WMS) và Bán hàng.
@@ -192,7 +192,7 @@ export default function ProductionProducts() {
                 <th className="p-3.5 text-center">Đơn Vị Tính</th>
                 <th className="p-3.5 text-center">Hạn Sử Dụng</th>
                 <th className="p-3.5 text-right">Đơn Giá Niêm Yết</th>
-                <th className="p-3.5 text-center">Trạng Thái (PR-FR06)</th>
+                <th className="p-3.5 text-center">Trạng Thái</th>
                 <th className="p-3.5 text-center">Thao Tác</th>
               </tr>
             </thead>
@@ -231,21 +231,21 @@ export default function ProductionProducts() {
                       <div className="flex items-center justify-center space-x-1.5">
                         <button
                           onClick={() => { setSelectedProduct(p); setShowDetailModal(true); }}
-                          title="Xem chi tiết (PR-FR05)"
+                          title="Xem chi tiết"
                           className="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition cursor-pointer"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleOpenEditModal(p)}
-                          title="Sửa sản phẩm (PR-FR02)"
+                          title="Sửa sản phẩm"
                           className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(p.maSanPham)}
-                          title="Xóa sản phẩm (PR-FR03)"
+                          title="Xóa sản phẩm"
                           className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -260,14 +260,14 @@ export default function ProductionProducts() {
         </div>
       </div>
 
-      {/* Add / Edit Product Modal (PR-FR01, PR-FR02) */}
+      {/* Add / Edit Product Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-3xl shadow-xl max-w-lg w-full p-6 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Package className="w-5 h-5 text-indigo-600" />
-                <span>{isEditing ? `Cập Nhật Sản Phẩm (${formData.maSanPham})` : 'Thêm Sản Phẩm Mới (PR-FR01)'}</span>
+                <span>{isEditing? `Cập Nhật Sản Phẩm (${formData.maSanPham})`: 'Thêm Sản Phẩm Mới'}</span>
               </h3>
               <button onClick={() => setShowModal(false)} className="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
                 <X className="w-5 h-5" />
@@ -384,14 +384,14 @@ export default function ProductionProducts() {
         </div>
       )}
 
-      {/* View Detail Modal (PR-FR05) */}
+      {/* View Detail Modal */}
       {showDetailModal && selectedProduct && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-3xl shadow-xl max-w-md w-full p-6 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Package className="w-5 h-5 text-indigo-600" />
-                <span>Chi Tiết Sản Phẩm (PR-FR05)</span>
+                <span>Chi Tiết Sản Phẩm</span>
               </h3>
               <button onClick={() => setShowDetailModal(false)} className="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
                 <X className="w-5 h-5" />

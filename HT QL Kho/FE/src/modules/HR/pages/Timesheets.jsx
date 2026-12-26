@@ -131,7 +131,7 @@ export default function HRTimesheets() {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     if (!formData.lyDoGiaiTrinh.trim()) {
-      notify('error', 'Quy tắc HR-FR14: Mọi thao tác sửa thủ công bảng công bắt buộc phải có lý do giải trình.');
+      notify('error', 'Mọi thao tác sửa thủ công bảng công bắt buộc phải có lý do giải trình.');
       return;
     }
 
@@ -188,10 +188,10 @@ export default function HRTimesheets() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Quản Lý Chấm Công & Phép / Tăng Ca (HR-FR13 — HR-FR16)
+            Quản Lý Chấm Công & Phép / Tăng Ca
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Ghi nhận số ngày công thực tế, giờ làm thêm và quản lý phép theo hạn mức luật lao động (HR-BR03, HR-BR04)
+            Ghi nhận số ngày công thực tế, giờ làm thêm và quản lý phép theo hạn mức luật lao động
           </p>
         </div>
         <div className="flex items-center space-x-2">
@@ -327,7 +327,7 @@ export default function HRTimesheets() {
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => handleOpenEdit(ts)}
-                        title="Chỉnh sửa công kèm giải trình (HR-FR14)"
+                        title="Chỉnh sửa công kèm giải trình"
                         disabled={ts.trangThai === 'DaKhoa'}
                         className="p-1.5 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                       >
@@ -342,13 +342,13 @@ export default function HRTimesheets() {
         </div>
       </div>
 
-      {/* Modal: Ghi nhận chấm công (HR-FR13) */}
+      {/* Modal: Ghi nhận chấm công */}
       {showRecordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4">
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-[#002795] text-white p-4 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Ghi Nhận Chấm Công (HR-FR13)</h3>
+                <h3 className="font-bold text-sm">Ghi Nhận Chấm Công</h3>
                 <p className="text-[11px] text-blue-100">Kỳ chấm công: {selectedMonth}</p>
               </div>
               <button onClick={() => setShowRecordModal(false)} className="text-white/80 hover:text-white cursor-pointer">
@@ -403,7 +403,7 @@ export default function HRTimesheets() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Số Ngày Nghỉ Phép Có Lương (HR-BR03)</label>
+                <label className="block font-bold text-slate-700 mb-1">Số Ngày Nghỉ Phép Có Lương</label>
                 <input
                   type="number"
                   min="0"
@@ -436,13 +436,13 @@ export default function HRTimesheets() {
         </div>
       )}
 
-      {/* Modal: Sửa Bảng Công Kèm Giải Trình (HR-FR14) */}
+      {/* Modal: Sửa Bảng Công Kèm Giải Trình */}
       {showEditModal && selectedTS && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4">
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-emerald-700 text-white p-4 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Chỉnh Sửa Bảng Công (HR-FR14)</h3>
+                <h3 className="font-bold text-sm">Chỉnh Sửa Bảng Công</h3>
                 <p className="text-[11px] text-emerald-100">
                   {selectedTS.nhan_vien?.hoTen} ({selectedTS.maNV}) — Kỳ {selectedTS.thang}
                 </p>
@@ -494,7 +494,7 @@ export default function HRTimesheets() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Lý Do Giải Trình Bắt Buộc (HR-FR14) *</label>
+                <label className="block font-bold text-slate-700 mb-1">Lý Do Giải Trình Bắt Buộc *</label>
                 <textarea
                   rows="3"
                   required

@@ -29,7 +29,7 @@ export default function HRAccounts() {
   // Role Assignment Modal
   const [roleModal, setRoleModal] = useState({ show: false, account: null, selectedRole: 'NhanVien' });
 
-  // Test Login & Change Password Form (HR-BR10, HR-BR11)
+  // Test Login & Change Password Form
   const [loginPhone, setLoginPhone] = useState('0901000003');
   const [loginPassword, setLoginPassword] = useState('123456');
   const [loginResult, setLoginResult] = useState(null);
@@ -75,7 +75,7 @@ export default function HRAccounts() {
     return matchKey && matchRole;
   });
 
-  // HR-FR23: Khóa / Mở khóa tài khoản
+  // Khóa / Mở khóa tài khoản
   const handleToggleLock = async (acc) => {
     const action = acc.trangThai === 'Hoạt động' ? 'khóa' : 'mở khóa';
     if (!window.confirm(`Xác nhận ${action} tài khoản đăng nhập của nhân viên ${acc.nhan_vien?.hoTen}?`)) return;
@@ -90,7 +90,7 @@ export default function HRAccounts() {
     }
   };
 
-  // HR-FR24: Gán vai trò
+  // Gán vai trò
   const handleOpenRoleModal = (acc) => {
     setRoleModal({ show: true, account: acc, selectedRole: acc.vaiTro });
   };
@@ -108,7 +108,7 @@ export default function HRAccounts() {
     }
   };
 
-  // HR-FR21: Đăng nhập thử nghiệm
+  // Đăng nhập thử nghiệm
   const handleTestLogin = async (e) => {
     e.preventDefault();
     setIsLoggingIn(true);
@@ -128,7 +128,7 @@ export default function HRAccounts() {
     }
   };
 
-  // HR-FR22: Đổi mật khẩu
+  // Đổi mật khẩu
   const handleChangePassword = async (e) => {
     e.preventDefault();
     if (newPass !== confirmPass) {
@@ -136,7 +136,7 @@ export default function HRAccounts() {
       return;
     }
     if (newPass === '123456') {
-      notify('error', 'Quy tắc HR-BR11: Mật khẩu mới không được trùng với mật khẩu mặc định "123456".');
+      notify('error', 'Mật khẩu mới không được trùng với mật khẩu mặc định "123456".');
       return;
     }
 
@@ -180,10 +180,10 @@ export default function HRAccounts() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Quản Lý Tài Khoản Đăng Nhập & Phân Quyền (HR-FR21 — HR-FR24)
+            Quản Lý Tài Khoản Đăng Nhập & Phân Quyền
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Đăng nhập qua SĐT · Tự động cấp mật khẩu mặc định 123456 (HR-BR09) · Bắt buộc đổi mật khẩu lần đầu (HR-BR10/11)
+            Đăng nhập qua SĐT · Tự động cấp mật khẩu mặc định 123456 · Bắt buộc đổi mật khẩu lần đầu
           </p>
         </div>
 
@@ -202,7 +202,7 @@ export default function HRAccounts() {
               activeTab === 'testLogin' ? 'bg-[#002795] text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            Mô Phỏng Đăng Nhập & Đổi MK (HR-BR10)
+            Mô Phỏng Đăng Nhập & Đổi MK
           </button>
         </div>
       </div>
@@ -316,14 +316,14 @@ export default function HRAccounts() {
                         <div className="flex items-center justify-center space-x-2">
                           <button
                             onClick={() => handleOpenRoleModal(acc)}
-                            title="Phân quyền vai trò (HR-FR24)"
+                            title="Phân quyền vai trò"
                             className="p-1.5 text-slate-600 hover:text-[#002795] hover:bg-blue-50 rounded-md cursor-pointer"
                           >
                             <ShieldCheck className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleToggleLock(acc)}
-                            title={acc.trangThai === 'Hoạt động' ? 'Khóa tài khoản (HR-FR23)' : 'Mở khóa tài khoản'}
+                            title={acc.trangThai === 'Hoạt động'? 'Khóa tài khoản': 'Mở khóa tài khoản'}
                             className={`p-1.5 rounded-md cursor-pointer ${
                               acc.trangThai === 'Hoạt động'
                                 ? 'text-slate-600 hover:text-red-600 hover:bg-red-50'
@@ -351,7 +351,7 @@ export default function HRAccounts() {
             <div className="border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-900 flex items-center space-x-2">
                 <LogIn className="w-4 h-4 text-[#002795]" />
-                <span>Mô Phỏng Đăng Nhập (HR-FR21)</span>
+                <span>Mô Phỏng Đăng Nhập</span>
               </h3>
               <p className="text-[11px] text-slate-400 mt-0.5">
                 Nhập số điện thoại duy nhất và mật khẩu để kiểm tra xác thực
@@ -409,7 +409,7 @@ export default function HRAccounts() {
                   <div className="p-3 bg-amber-50 border border-amber-300 rounded-lg text-amber-800 space-y-1">
                     <div className="font-bold flex items-center space-x-1">
                       <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Quy tắc HR-BR10:</span>
+                      <span></span>
                     </div>
                     <p className="text-[11px]">
                       Tài khoản đang dùng mật khẩu mặc định "123456". Hệ thống bắt buộc phải đổi mật khẩu sang khung bên phải trước khi làm việc!
@@ -425,15 +425,15 @@ export default function HRAccounts() {
             )}
           </div>
 
-          {/* Form Đổi mật khẩu (HR-BR10, HR-BR11) */}
+          {/* Form Đổi mật khẩu */}
           <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs space-y-4">
             <div className="border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-900 flex items-center space-x-2">
                 <KeyRound className="w-4 h-4 text-emerald-600" />
-                <span>Đổi Mật Khẩu Bắt Buộc (HR-FR22)</span>
+                <span>Đổi Mật Khẩu Bắt Buộc</span>
               </h3>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Quy tắc HR-BR11: Từ chối nếu mật khẩu mới trùng "123456"
+                Từ chối nếu mật khẩu mới trùng "123456"
               </p>
             </div>
 
@@ -488,12 +488,12 @@ export default function HRAccounts() {
         </div>
       )}
 
-      {/* Role Assignment Modal (HR-FR24) */}
+      {/* Role Assignment Modal */}
       {roleModal.show && roleModal.account && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4">
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-[#002795] text-white p-4 flex items-center justify-between">
-              <h3 className="font-bold text-sm">Phân Quyền Vai Trò (HR-FR24)</h3>
+              <h3 className="font-bold text-sm">Phân Quyền Vai Trò</h3>
               <button onClick={() => setRoleModal({ show: false, account: null, selectedRole: 'NhanVien' })} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>

@@ -117,7 +117,7 @@ export default function HRContracts() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (Number(formData.mucLuongCoBan) <= 0) {
-      notify('error', 'Quy tắc HR-BR08: Mức lương cơ bản trong hợp đồng lao động phải lớn hơn 0.');
+      notify('error', 'Mức lương cơ bản trong hợp đồng lao động phải lớn hơn 0.');
       return;
     }
 
@@ -169,10 +169,10 @@ export default function HRContracts() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Quản Lý Hợp Đồng Lao Động (HR-FR09 — HR-FR12)
+            Quản Lý Hợp Đồng Lao Động
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Theo dõi thời hạn, mức lương cơ bản và chế độ đãi ngộ · Ràng buộc 1 hợp đồng chính thức có hiệu lực (HR-BR01, HR-BR08)
+            Theo dõi thời hạn, mức lương cơ bản và chế độ đãi ngộ · Ràng buộc 1 hợp đồng chính thức có hiệu lực
           </p>
         </div>
         <button
@@ -301,14 +301,14 @@ export default function HRContracts() {
                       <div className="flex items-center justify-center space-x-1.5">
                         <button
                           onClick={() => handleOpenEdit(c)}
-                          title="Sửa hợp đồng / Điều chỉnh lương (HR-BR07)"
+                          title="Sửa hợp đồng / Điều chỉnh lương"
                           className="p-1.5 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md cursor-pointer"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(c)}
-                          title="Xóa hợp đồng lập nhầm (HR-FR11)"
+                          title="Xóa hợp đồng lập nhầm"
                           className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-md cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -330,9 +330,9 @@ export default function HRContracts() {
             <div className="bg-[#002795] text-white p-5 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">
-                  {editingContract ? 'Điều Chỉnh Hợp Đồng Lao Động (HR-FR10)' : 'Lập Hợp Đồng Lao Động Mới (HR-FR09)'}
+                  {editingContract? 'Điều Chỉnh Hợp Đồng Lao Động': 'Lập Hợp Đồng Lao Động Mới'}
                 </h3>
-                <p className="text-[11px] text-blue-100">Kiểm tra quy tắc HR-BR01 (1 HĐ hiệu lực) & HR-BR08 (Lương &gt; 0)</p>
+                <p className="text-[11px] text-blue-100">Ràng buộc 1 HĐ hiệu lực & lương cơ bản lớn hơn 0</p>
               </div>
               <button onClick={() => setShowModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -415,7 +415,7 @@ export default function HRContracts() {
                     onChange={(e) => setFormData({ ...formData, mucLuongCoBan: e.target.value })}
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-mono font-bold text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#002795]"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">Làm căn cứ đóng bảo hiểm & tính lương hàng tháng (HR-BR05, HR-BR08)</p>
+                  <p className="text-[11px] text-slate-400 mt-1">Làm căn cứ đóng bảo hiểm & tính lương hàng tháng</p>
                 </div>
 
                 <div>

@@ -84,7 +84,7 @@ export default function SemiFinishedGoods() {
         <div>
           <h1 className="text-xl font-extrabold text-[#001E50] flex items-center space-x-2.5">
             <FlaskConical className="w-6 h-6 text-purple-600" />
-            <span>Quản Lý Bán Thành Phẩm & Tiến Độ (PR-FR24 → PR-FR27, PR-FR32)</span>
+            <span>Quản Lý Bán Thành Phẩm & Tiến Độ</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Theo dõi số lượng bán thành phẩm trung gian (Bo mạch PCBA gắn chip, Cụm quang BOSA, Module RF) và luân chuyển giữa các trạm SMT

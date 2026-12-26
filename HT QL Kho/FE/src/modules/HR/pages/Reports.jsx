@@ -59,7 +59,7 @@ export default function HRReports() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Báo Cáo Thống Kê Nhân Sự & Quỹ Lương (HR-FR19, HR-FR20)
+            Báo Cáo Thống Kê Nhân Sự & Quỹ Lương
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Phân tích cơ cấu nguồn nhân lực, biến động nhân sự và xu hướng chi phí tiền lương qua các kỳ
@@ -73,7 +73,7 @@ export default function HRReports() {
               activeTab === 'staff' ? 'bg-[#002795] text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            Báo Cáo Nhân Sự (HR-FR19)
+            Báo Cáo Nhân Sự
           </button>
           <button
             onClick={() => setActiveTab('payroll')}
@@ -81,7 +81,7 @@ export default function HRReports() {
               activeTab === 'payroll' ? 'bg-[#002795] text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            Báo Cáo Quỹ Lương (HR-FR20)
+            Báo Cáo Quỹ Lương
           </button>
         </div>
       </div>

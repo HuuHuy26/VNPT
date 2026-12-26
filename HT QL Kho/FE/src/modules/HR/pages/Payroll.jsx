@@ -100,7 +100,7 @@ export default function HRPayroll() {
     };
   }, [filteredPayrolls]);
 
-  // Batch calculate payroll (HR-FR17)
+  // Batch calculate payroll
   const handleCalculatePayroll = async () => {
     setIsSubmitting(true);
     try {
@@ -115,7 +115,7 @@ export default function HRPayroll() {
     }
   };
 
-  // Lock payroll month (HR-BR04)
+  // Lock payroll month
   const handleLockPayroll = async () => {
     if (!window.confirm(`Xác nhận chốt số liệu và khóa sổ bảng lương kỳ ${selectedMonth}? Sau khi khóa, số liệu sẽ sẵn sàng xuất báo cáo và lưu vết kiểm toán.`)) {
       return;
@@ -143,7 +143,7 @@ export default function HRPayroll() {
     }
   };
 
-  // Open Edit Modal (HR-FR18)
+  // Open Edit Modal
   const handleOpenEdit = (p) => {
     setSelectedPayroll(p);
     setEditForm({
@@ -158,7 +158,7 @@ export default function HRPayroll() {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     if (!editForm.lyDoSua.trim()) {
-      notify('error', 'Quy tắc HR-NFR04: Mọi điều chỉnh phụ cấp/khấu trừ trên bảng lương bắt buộc phải nhập lý do giải trình.');
+      notify('error', 'Mọi điều chỉnh phụ cấp/khấu trừ trên bảng lương bắt buộc phải nhập lý do giải trình.');
       return;
     }
 
@@ -181,7 +181,7 @@ export default function HRPayroll() {
     }
   };
 
-  // Export report (HR-FR20, HR-BR04)
+  // Export report
   const handleExport = async () => {
     try {
       const res = await HRApi.exportPayroll({ thang: selectedMonth });
@@ -212,10 +212,10 @@ export default function HRPayroll() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Quản Lý Tính Lương & Báo Cáo Chi Trả (HR-FR17, HR-FR18, HR-FR20)
+            Quản Lý Tính Lương & Báo Cáo Chi Trả
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Tính lương tự động chuẩn VAS (BHXH 10.5%, làm thêm 1.5x) · Khóa số liệu trước khi xuất báo cáo (HR-BR04, HR-BR05)
+            Tính lương tự động chuẩn VAS (BHXH 10.5%, làm thêm 1.5x) · Khóa số liệu trước khi xuất báo cáo
           </p>
         </div>
 
@@ -244,7 +244,7 @@ export default function HRPayroll() {
               className="inline-flex items-center space-x-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-50"
             >
               <Lock className="w-4 h-4" />
-              <span>Khóa Bảng Lương (HR-BR04)</span>
+              <span>Khóa Bảng Lương</span>
             </button>
           )}
 
@@ -253,7 +253,7 @@ export default function HRPayroll() {
             className="inline-flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>Xuất Báo Cáo (HR-FR20)</span>
+            <span>Xuất Báo Cáo</span>
           </button>
         </div>
       </div>
@@ -281,7 +281,7 @@ export default function HRPayroll() {
         </div>
 
         <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs">
-          <span className="text-[10px] uppercase font-bold text-slate-400">Khấu Trừ Bảo Hiểm (HR-BR05)</span>
+          <span className="text-[10px] uppercase font-bold text-slate-400">Khấu Trừ Bảo Hiểm</span>
           <p className="text-xl font-black text-red-600 mt-1">-{formatCurrency(summary.totalDeduction)}</p>
           <span className="text-[11px] text-slate-500 font-medium">10.5% (BHXH + BHYT + BHTN)</span>
         </div>
@@ -399,7 +399,7 @@ export default function HRPayroll() {
                     <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => handleOpenEdit(p)}
-                        title="Điều chỉnh phụ cấp/khấu trừ (HR-FR18)"
+                        title="Điều chỉnh phụ cấp/khấu trừ"
                         disabled={p.trangThai === 'DaKhoa'}
                         className="p-1.5 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 rounded-md transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
                       >
@@ -414,13 +414,13 @@ export default function HRPayroll() {
         </div>
       </div>
 
-      {/* Modal: Sửa Bảng Lương (HR-FR18) */}
+      {/* Modal: Sửa Bảng Lương */}
       {showEditModal && selectedPayroll && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4">
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-[#002795] text-white p-5 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Điều Chỉnh Bảng Lương (HR-FR18)</h3>
+                <h3 className="font-bold text-sm">Điều Chỉnh Bảng Lương</h3>
                 <p className="text-[11px] text-blue-100">
                   {selectedPayroll.nhan_vien?.hoTen} ({selectedPayroll.maNV}) — Kỳ {selectedPayroll.thang}
                 </p>
@@ -481,7 +481,7 @@ export default function HRPayroll() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Lý Do Giải Trình Bắt Buộc (HR-NFR04) *</label>
+                <label className="block font-bold text-slate-700 mb-1">Lý Do Giải Trình Bắt Buộc *</label>
                 <textarea
                   rows="3"
                   required
@@ -514,15 +514,15 @@ export default function HRPayroll() {
         </div>
       )}
 
-      {/* Modal: Báo Cáo Xuất Lương (HR-FR20) */}
+      {/* Modal: Báo Cáo Xuất Lương */}
       {showExportModal && exportData && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-3xl border border-slate-200 shadow-xl overflow-hidden my-8">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Bảng Kê Chi Trả Lương & Chi Phí Nhân Sự (HR-FR20)</h3>
+                <h3 className="font-bold text-sm">Bảng Kê Chi Trả Lương & Chi Phí Nhân Sự</h3>
                 <p className="text-[11px] text-slate-300">
-                  Kỳ lương: {exportData.thang} · Đã khóa sổ và xác nhận theo chuẩn HR-BR04
+                  Kỳ lương: {exportData.thang} · Đã khóa sổ và xác nhận
                 </p>
               </div>
               <button onClick={() => setShowExportModal(false)} className="text-white/80 hover:text-white cursor-pointer">

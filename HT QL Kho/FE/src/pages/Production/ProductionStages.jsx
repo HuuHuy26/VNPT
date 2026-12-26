@@ -172,7 +172,7 @@ export default function ProductionStages() {
             <span>Điều Phối 6 Công Đoạn Sản Xuất Điện Tử SMT (VNPT MES)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Theo dõi tình trạng vận hành, phân công kỹ thuật viên, xử lý sự cố và chuyển giao bán thành phẩm (PR-FR18 → PR-FR23)
+            Theo dõi tình trạng vận hành, phân công kỹ thuật viên, xử lý sự cố và chuyển giao bán thành phẩm
           </p>
         </div>
 

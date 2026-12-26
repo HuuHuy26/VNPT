@@ -194,9 +194,9 @@ export default function HREmployees() {
     }
   };
 
-  // Delete Employee (HR-FR03, HR-BR06)
+  // Delete Employee
   const handleDelete = async (emp) => {
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa hồ sơ nhân viên ${emp.hoTen} (${emp.maNV})? Hành động này sẽ kiểm tra quy tắc toàn vẹn dữ liệu HR-BR06.`)) {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa hồ sơ nhân viên ${emp.hoTen} (${emp.maNV})? Hành động này sẽ kiểm tra quy tắc toàn vẹn dữ liệu.`)) {
       return;
     }
     try {
@@ -210,7 +210,7 @@ export default function HREmployees() {
     }
   };
 
-  // Open Detail Modal (Audit trail HR-BR07)
+  // Open Detail Modal (Audit trail)
   const handleOpenDetail = async (emp) => {
     setSelectedEmp(emp);
     setShowDetailModal(true);
@@ -244,10 +244,10 @@ export default function HREmployees() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Quản Lý Hồ Sơ Nhân Viên (HR-FR01 — HR-FR04)
+            Quản Lý Hồ Sơ Nhân Viên
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Hồ sơ nhân lực cốt lõi dùng chung cho 3 phân hệ ERP VNPT (Kho · Sản xuất · Nhân sự) · Tự động sinh tài khoản SSO (HR-BR09)
+            Hồ sơ nhân lực cốt lõi dùng chung cho 3 phân hệ ERP VNPT (Kho · Sản xuất · Nhân sự) · Tự động sinh tài khoản SSO
           </p>
         </div>
         <button
@@ -393,7 +393,7 @@ export default function HREmployees() {
                         </button>
                         <button
                           onClick={() => handleDelete(emp)}
-                          title="Xóa hồ sơ (HR-BR06)"
+                          title="Xóa hồ sơ"
                           className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -408,14 +408,14 @@ export default function HREmployees() {
         </div>
       </div>
 
-      {/* Modal 1: Tiếp nhận nhân viên mới (HR-FR01) */}
+      {/* Modal 1: Tiếp nhận nhân viên mới */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-2xl border border-slate-200 shadow-xl overflow-hidden my-8">
             <div className="bg-[#002795] text-white p-5 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Tiếp Nhận Hồ Sơ Nhân Viên Mới (HR-FR01)</h3>
-                <p className="text-[11px] text-blue-100">Hệ thống sẽ tự động cấp tài khoản mật khẩu mặc định "123456" (HR-BR09)</p>
+                <h3 className="font-bold text-sm">Tiếp Nhận Hồ Sơ Nhân Viên Mới</h3>
+                <p className="text-[11px] text-blue-100">Hệ thống sẽ tự động cấp tài khoản mật khẩu mặc định "123456"</p>
               </div>
               <button onClick={() => setShowAddModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -454,7 +454,7 @@ export default function HREmployees() {
                     required
                     value={formData.soDienThoai}
                     onChange={(e) => setFormData({ ...formData, soDienThoai: e.target.value })}
-                    placeholder="Duy nhất toàn hệ thống (HR-BR12)"
+                    placeholder="Duy nhất toàn hệ thống"
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-mono focus:bg-white focus:ring-2 focus:ring-[#002795]"
                   />
                 </div>
@@ -555,7 +555,7 @@ export default function HREmployees() {
               <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 text-[11px] text-[#002795] space-y-1">
                 <div className="font-bold flex items-center space-x-1">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Quy tắc bảo mật HR-BR09 & HR-BR10:</span>
+                  <span>Quy tắc bảo mật:</span>
                 </div>
                 <p>
                   Hệ thống tự động cấp tài khoản: Tên đăng nhập = <b>Số điện thoại</b>, Mật khẩu khởi tạo = <b>123456</b> (đã băm bcrypt). Nhân viên sẽ bắt buộc phải đổi mật khẩu ở lần đăng nhập đầu tiên.
@@ -583,14 +583,14 @@ export default function HREmployees() {
         </div>
       )}
 
-      {/* Modal 2: Chỉnh sửa nhân viên (HR-FR02) */}
+      {/* Modal 2: Chỉnh sửa nhân viên */}
       {showEditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-2xl border border-slate-200 shadow-xl overflow-hidden my-8">
             <div className="bg-[#002795] text-white p-5 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-sm">Cập Nhật Hồ Sơ Nhân Viên (HR-FR02)</h3>
-                <p className="text-[11px] text-blue-100">Thay đổi phòng ban/chức vụ sẽ tự động lưu vết lịch sử (HR-BR07)</p>
+                <h3 className="font-bold text-sm">Cập Nhật Hồ Sơ Nhân Viên</h3>
+                <p className="text-[11px] text-blue-100">Thay đổi phòng ban/chức vụ sẽ tự động lưu vết lịch sử</p>
               </div>
               <button onClick={() => setShowEditModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -621,7 +621,7 @@ export default function HREmployees() {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Số Điện Thoại (HR-BR12) *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Số Điện Thoại *</label>
                   <input
                     type="text"
                     required
@@ -679,7 +679,7 @@ export default function HREmployees() {
                     className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-2 focus:ring-[#002795]"
                   >
                     <option value="Đang làm việc">Đang làm việc</option>
-                    <option value="Đã nghỉ việc">Đã nghỉ việc (Không tính công/lương kỳ sau - HR-BR02)</option>
+                    <option value="Đã nghỉ việc">Đã nghỉ việc (Không tính công/lương kỳ sau -)</option>
                   </select>
                 </div>
 
@@ -721,14 +721,14 @@ export default function HREmployees() {
         </div>
       )}
 
-      {/* Modal 3: Chi Tiết & Lịch Sử Biến Động (HR-BR07) */}
+      {/* Modal 3: Chi Tiết & Lịch Sử Biến Động */}
       {showDetailModal && selectedEmp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-3xl border border-slate-200 shadow-xl overflow-hidden my-8">
             <div className="bg-[#002795] text-white p-5 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">Hồ Sơ Toàn Diện: {selectedEmp.hoTen} ({selectedEmp.maNV})</h3>
-                <p className="text-[11px] text-blue-100">Hợp đồng, bảng lương gần nhất và nhật ký lưu vết thay đổi (HR-BR07)</p>
+                <p className="text-[11px] text-blue-100">Hợp đồng, bảng lương gần nhất và nhật ký lưu vết thay đổi</p>
               </div>
               <button onClick={() => setShowDetailModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -806,11 +806,11 @@ export default function HREmployees() {
                     )}
                   </div>
 
-                  {/* Audit Trail History (HR-BR07) */}
+                  {/* Audit Trail History */}
                   <div className="space-y-2">
                     <h4 className="font-bold text-slate-900 flex items-center space-x-1.5 text-xs">
                       <History className="w-4 h-4 text-[#002795]" />
-                      <span>Nhật Ký Lưu Vết Lịch Sử (Quy tắc HR-BR07)</span>
+                      <span>Nhật Ký Lưu Vết Lịch Sử (Quy tắc)</span>
                     </h4>
                     {detailData.lich_su_thay_doi?.length === 0 ? (
                       <p className="text-slate-400 italic">Chưa có ghi chép biến động nào.</p>

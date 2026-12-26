@@ -167,7 +167,7 @@ export default function HRDepartments() {
     }
   };
 
-  // View staff list in dept/position (HR-FR08)
+  // View staff list in dept/position
   const handleViewStaff = async (type, item) => {
     try {
       if (type === 'dept') {
@@ -224,7 +224,7 @@ export default function HRDepartments() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-            Cơ Cấu Tổ Chức Phòng Ban & Chức Vụ (HR-FR05 — HR-FR08)
+            Cơ Cấu Tổ Chức Phòng Ban & Chức Vụ
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Phân định đơn vị phòng ban, thiết lập hệ thống vị trí chức danh và định mức phụ cấp công việc
@@ -337,7 +337,7 @@ export default function HRDepartments() {
                         </button>
                         <button
                           onClick={() => handleDeleteDept(d)}
-                          title="Xóa phòng ban (HR-FR07)"
+                          title="Xóa phòng ban"
                           className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-md cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -407,7 +407,7 @@ export default function HRDepartments() {
                         </button>
                         <button
                           onClick={() => handleDeletePos(p)}
-                          title="Xóa chức vụ (HR-FR07)"
+                          title="Xóa chức vụ"
                           className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-md cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -428,7 +428,7 @@ export default function HRDepartments() {
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-[#002795] text-white p-4 flex items-center justify-between">
               <h3 className="font-bold text-sm">
-                {editingDept ? 'Sửa Phòng Ban' : 'Thêm Mới Phòng Ban (HR-FR05)'}
+                {editingDept? 'Sửa Phòng Ban': 'Thêm Mới Phòng Ban'}
               </h3>
               <button onClick={() => setShowDeptModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -484,7 +484,7 @@ export default function HRDepartments() {
           <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-xl overflow-hidden">
             <div className="bg-emerald-700 text-white p-4 flex items-center justify-between">
               <h3 className="font-bold text-sm">
-                {editingPos ? 'Sửa Chức Vụ' : 'Thêm Mới Chức Vụ (HR-FR05)'}
+                {editingPos? 'Sửa Chức Vụ': 'Thêm Mới Chức Vụ'}
               </h3>
               <button onClick={() => setShowPosModal(false)} className="text-white/80 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -545,7 +545,7 @@ export default function HRDepartments() {
         </div>
       )}
 
-      {/* Modal: Xem Danh Sách Nhân Sự Trực Thuộc (HR-FR08) */}
+      {/* Modal: Xem Danh Sách Nhân Sự Trực Thuộc */}
       {detailModal.show && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-2xs p-4">
           <div className="bg-white rounded-2xl w-full max-w-lg border border-slate-200 shadow-xl overflow-hidden">

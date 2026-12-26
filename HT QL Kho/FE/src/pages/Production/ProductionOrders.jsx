@@ -195,7 +195,7 @@ export default function ProductionOrders() {
             <span>Quản Lý Lệnh Sản Xuất (Production Orders)</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Lập kế hoạch mẻ sản xuất, phê duyệt kế hoạch dây chuyền và theo dõi tiến độ hoàn thành (PR-FR07 → PR-FR12)
+            Lập kế hoạch mẻ sản xuất, phê duyệt kế hoạch dây chuyền và theo dõi tiến độ hoàn thành
           </p>
         </div>
 

@@ -131,7 +131,7 @@ export default function HRDashboard() {
             <span className="text-2xl sm:text-3xl font-black text-slate-900">{data.tongHopDongHieuLuc}</span>
             <span className="text-xs text-indigo-600 font-semibold">hợp đồng</span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Tuân thủ quy tắc HR-BR01</p>
+          <p className="text-[11px] text-slate-400 mt-1">Mỗi nhân viên 1 HĐ hiệu lực</p>
         </div>
 
         <div className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-2xs hover:shadow-sm transition-shadow">

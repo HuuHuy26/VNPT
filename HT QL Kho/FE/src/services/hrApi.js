@@ -43,14 +43,14 @@ export const HRApi = {
   getStaffReport: (params) => api.get('/reports/staff', { params }),
   getPayrollFundReport: (params) => api.get('/reports/payroll', { params }),
 
-  // 1. Hồ sơ nhân viên (HR-FR01 -> HR-FR04)
+  // 1. Hồ sơ nhân viên
   getEmployees: (params) => api.get('/employees', { params }),
   getEmployeeDetail: (id) => api.get(`/employees/${id}`),
   createEmployee: (data) => api.post('/employees', data),
   updateEmployee: (id, data) => api.put(`/employees/${id}`, data),
   deleteEmployee: (id) => api.delete(`/employees/${id}`),
 
-  // 2. Cơ cấu phòng ban & chức vụ (HR-FR05 -> HR-FR08)
+  // 2. Cơ cấu phòng ban & chức vụ
   getDepartments: (params) => api.get('/departments', { params }),
   getDepartmentDetail: (id) => api.get(`/departments/${id}`),
   createDepartment: (data) => api.post('/departments', data),
@@ -63,20 +63,20 @@ export const HRApi = {
   updatePosition: (id, data) => api.put(`/positions/${id}`, data),
   deletePosition: (id) => api.delete(`/positions/${id}`),
 
-  // 3. Hợp đồng lao động (HR-FR09 -> HR-FR12)
+  // 3. Hợp đồng lao động
   getContracts: (params) => api.get('/contracts', { params }),
   getContractDetail: (id) => api.get(`/contracts/${id}`),
   createContract: (data) => api.post('/contracts', data),
   updateContract: (id, data) => api.put(`/contracts/${id}`, data),
   deleteContract: (id) => api.delete(`/contracts/${id}`),
 
-  // 4. Chấm công & Phép / Tăng ca (HR-FR13 -> HR-FR16)
+  // 4. Chấm công & Phép / Tăng ca
   getTimesheets: (params) => api.get('/timesheets', { params }),
   recordTimesheet: (data) => api.post('/timesheets', data),
   updateTimesheet: (id, data) => api.put(`/timesheets/${id}`, data),
   lockTimesheets: (data) => api.post('/timesheets/lock', data),
 
-  // 5. Tính lương & Báo cáo lương (HR-FR17, HR-FR18, HR-FR20)
+  // 5. Tính lương & Báo cáo lương
   getPayrolls: (params) => api.get('/payroll', { params }),
   calculateMonthlyPayroll: (data) => api.post('/payroll/calculate', data),
   updatePayroll: (id, data) => api.put(`/payroll/${id}`, data),
@@ -84,7 +84,7 @@ export const HRApi = {
   unlockPayroll: (data) => api.post('/payroll/unlock', data),
   exportPayroll: (params) => api.get('/payroll/export', { params }),
 
-  // 6. Tài khoản & Phân quyền (HR-FR21 -> HR-FR24)
+  // 6. Tài khoản & Phân quyền
   getAccounts: (params) => api.get('/accounts', { params }),
   login: (data) => api.post('/auth/login', data),
   changePassword: (data) => api.post('/auth/change-password', data),

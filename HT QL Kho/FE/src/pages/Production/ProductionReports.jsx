@@ -77,7 +77,7 @@ export default function ProductionReports() {
         <div>
           <h1 className="text-xl font-extrabold text-[#001E50] flex items-center space-x-2.5">
             <BarChart3 className="w-6 h-6 text-blue-600" />
-            <span>Báo Cáo & Phân Tích Hiệu Suất Sản Xuất (PR-FR34 → PR-FR37)</span>
+            <span>Báo Cáo & Phân Tích Hiệu Suất Sản Xuất</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Tổng hợp sản lượng theo ngày/tháng, đánh giá chỉ số hiệu suất thiết bị OEE, tỷ lệ lỗi và chi phí từng công đoạn

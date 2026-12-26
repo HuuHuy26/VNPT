@@ -149,7 +149,7 @@ export default function QualityControl({ defaultTab = 'qc' }) {
         <div>
           <h1 className="text-xl font-extrabold text-[#001E50] flex items-center space-x-2.5">
             <ShieldCheck className="w-6 h-6 text-emerald-600" />
-            <span>Kiểm Soát Chất Lượng QC & Nghiệm Thu (PR-FR28 → PR-FR31)</span>
+            <span>Kiểm Soát Chất Lượng QC & Nghiệm Thu</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Nghiệm thu thành phẩm theo chuẩn ISO/HACCP, tự động tạo Lệnh Sản Xuất Bù cho phế phẩm và lập Phiếu bàn giao nhập kho
